@@ -7,7 +7,28 @@ def test_app_starts_and_serves_documentation():
     with TestClient(create_app()) as client:
         assert client.get("/docs").status_code == 200
         schema = client.get("/openapi.json").json()
-        assert schema["paths"] == {}
+        assert "/api/v1/health" in schema["paths"]
+        assert "/api/v1/config" in schema["paths"]
+        assert "/api/v1/candidate-batches" in schema["paths"]
+        assert "/api/v1/campaigns" in schema["paths"]
+        assert "/api/v1/allocations" in schema["paths"]
+        assert "/api/v1/evaluation" in schema["paths"]
+
+
+def test_unknown_route_returns_error_envelope():
+    with TestClient(create_app()) as client:
+        response = client.get("/api/v1/unknown-endpoint")
+        assert response.status_code == 404
+        data = response.json()
+        assert data["error"]["code"] == "ROUTE_NOT_FOUND"
+
+
+def test_method_not_allowed_returns_error_envelope():
+    with TestClient(create_app()) as client:
+        response = client.put("/api/v1/health")
+        assert response.status_code == 405
+        data = response.json()
+        assert data["error"]["code"] == "METHOD_NOT_ALLOWED"
 
 
 def test_default_frontend_origin_is_allowed(monkeypatch):

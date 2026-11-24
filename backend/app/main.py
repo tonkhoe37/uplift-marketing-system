@@ -1,14 +1,45 @@
 import os
+from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator
+from pathlib import Path
 
-from fastapi import FastAPI
+from dotenv import load_dotenv
+import httpx
+
+from sqlalchemy.orm import sessionmaker
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from fastapi import FastAPI, HTTPException
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+
+from app.api import router
+from app.database import create_database_engine
+from app.errors import (
+    ApiError, api_error_handler, http_error_handler,
+    unexpected_error_handler, validation_error_handler,
+)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    engine = create_database_engine()
+    app.state.engine = engine
+    app.state.session_factory = sessionmaker(bind=engine, expire_on_commit=False)
+    async with httpx.AsyncClient() as model_client:
+        app.state.model_client = model_client
+        try:
+            yield
+        finally:
+            engine.dispose()
 
 
 def create_app() -> FastAPI:
+    load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False)
     app = FastAPI(
+        lifespan=lifespan,
         title="Uplift Allocation Backend API",
-        version="0.1.0",
-        description="Backend scaffold. Business API endpoints are not implemented yet.",
+        version="1.1.0",
+        description="Customer incentive allocation backend API.",
     )
     allowed_origins = [
         origin.strip()
@@ -23,6 +54,12 @@ def create_app() -> FastAPI:
         allow_methods=["GET", "POST"],
         allow_headers=["Content-Type"],
     )
+    app.add_exception_handler(ApiError, api_error_handler)
+    app.add_exception_handler(StarletteHTTPException, http_error_handler)
+    app.add_exception_handler(HTTPException, http_error_handler)
+    app.add_exception_handler(RequestValidationError, validation_error_handler)
+    app.add_exception_handler(Exception, unexpected_error_handler)
+    app.include_router(router)
     return app
 
 
