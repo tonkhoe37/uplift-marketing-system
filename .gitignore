@@ -1,0 +1,22 @@
+# Local team reference documents and agent notes
+/tai-lieu/
+/AGENTS.md
+/agent.md
+/handoff.md
+
+# Python environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local environment variables (keep templates)
+.env
+.env.*
+!.env.example
