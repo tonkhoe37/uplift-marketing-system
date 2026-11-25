@@ -1,0 +1,210 @@
+{
+  "primary_k_pct": 20,
+  "rows": [
+    {
+      "model": "response",
+      "base": "lr",
+      "params": {
+        "C": 0.1
+      },
+      "val_auc": 0.9510052475877921,
+      "val_incremental_at_20": 2425.4753388502318,
+      "train_seconds": 3.39
+    },
+    {
+      "model": "response",
+      "base": "lr",
+      "params": {
+        "C": 1.0
+      },
+      "val_auc": 0.9509823188794477,
+      "val_incremental_at_20": 2425.4753388502313,
+      "train_seconds": 3.16
+    },
+    {
+      "model": "response",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "max_iter": 300
+      },
+      "val_auc": 0.9507142291212174,
+      "val_incremental_at_20": 2376.4556666277576,
+      "train_seconds": 9.29
+    },
+    {
+      "model": "response",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 63,
+        "max_iter": 300
+      },
+      "val_auc": 0.9548423257284875,
+      "val_incremental_at_20": 2408.2203566277576,
+      "train_seconds": 8.78
+    },
+    {
+      "model": "response",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31,
+        "max_iter": 300
+      },
+      "val_auc": 0.9061181397454318,
+      "val_incremental_at_20": 2317.2406988519315,
+      "train_seconds": 3.02
+    },
+    {
+      "model": "response",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 63,
+        "max_iter": 300
+      },
+      "val_auc": 0.8922151896438746,
+      "val_incremental_at_20": 2252.927116630024,
+      "train_seconds": 2.95
+    },
+    {
+      "model": "s_learner",
+      "base": "lr",
+      "params": {
+        "C": 0.1
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 2439.594378854198,
+      "train_seconds": 6.73
+    },
+    {
+      "model": "s_learner",
+      "base": "lr",
+      "params": {
+        "C": 1.0
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 2474.4962110761053,
+      "train_seconds": 6.72
+    },
+    {
+      "model": "s_learner",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "max_iter": 300
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 2225.4761721856426,
+      "train_seconds": 8.05
+    },
+    {
+      "model": "s_learner",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 63,
+        "max_iter": 300
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 2238.8098099643016,
+      "train_seconds": 9.14
+    },
+    {
+      "model": "s_learner",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31,
+        "max_iter": 300
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 0.0,
+      "train_seconds": 3.49
+    },
+    {
+      "model": "s_learner",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 63,
+        "max_iter": 300
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 1577.2479355380528,
+      "train_seconds": 3.5
+    },
+    {
+      "model": "t_learner",
+      "base": "lr",
+      "params": {
+        "C": 0.1
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 2445.4756621845095,
+      "train_seconds": 3.56
+    },
+    {
+      "model": "t_learner",
+      "base": "lr",
+      "params": {
+        "C": 1.0
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 2439.593245517654,
+      "train_seconds": 3.6
+    },
+    {
+      "model": "t_learner",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "max_iter": 300
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 2035.6741010795054,
+      "train_seconds": 8.35
+    },
+    {
+      "model": "t_learner",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 63,
+        "max_iter": 300
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 2088.615851081205,
+      "train_seconds": 10.17
+    },
+    {
+      "model": "t_learner",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31,
+        "max_iter": 300
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 2006.6563521958421,
+      "train_seconds": 3.4
+    },
+    {
+      "model": "t_learner",
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 63,
+        "max_iter": 300
+      },
+      "val_auc": null,
+      "val_incremental_at_20": 1894.4985010817713,
+      "train_seconds": 3.42
+    }
+  ],
+  "default_variant": "s_learner"
+}
