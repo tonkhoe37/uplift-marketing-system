@@ -1,0 +1,130 @@
+{
+  "service": "uplift-model-service",
+  "mock": true,
+  "ready": true,
+  "model_version": "mock-2026.11.20",
+  "feature_schema_version": "MOCK-fs-1",
+  "dataset": {
+    "name": "SYNTHETIC_DEMO_NOT_MT_LIFT",
+    "version": null,
+    "source_url": null
+  },
+  "treatment": {
+    "treatment_id": "T_MOCK",
+    "treatment_code": "MOCK_1",
+    "control_code": "MOCK_0",
+    "label": "MOCK coupon (chưa xác minh treatment/control)",
+    "verified": false
+  },
+  "outcome": "conversion",
+  "methods": [
+    {
+      "method": "random",
+      "variants": [],
+      "default_variant": null,
+      "score_type": "random_priority",
+      "score_range": [
+        0,
+        1
+      ]
+    },
+    {
+      "method": "response",
+      "variants": [],
+      "default_variant": null,
+      "score_type": "conversion_probability",
+      "score_range": [
+        0,
+        1
+      ]
+    },
+    {
+      "method": "uplift",
+      "variants": [
+        "s_learner",
+        "t_learner"
+      ],
+      "default_variant": "t_learner",
+      "score_type": "uplift_probability_delta",
+      "score_range": [
+        -1,
+        1
+      ]
+    }
+  ],
+  "features": [
+    {
+      "name": "f0",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f1",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f2",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f3",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f4",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f5",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f6",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f7",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f8",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f9",
+      "type": "number",
+      "required": true,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f10",
+      "type": "number",
+      "required": false,
+      "description": "MOCK feature (ẩn danh)"
+    },
+    {
+      "name": "f11",
+      "type": "number",
+      "required": false,
+      "description": "MOCK feature (ẩn danh)"
+    }
+  ],
+  "max_batch_size": 1000
+}

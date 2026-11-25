@@ -1,0 +1,47 @@
+{
+  "evaluation_status": "pending",
+  "mock": false,
+  "generated_at": null,
+  "model_version": null,
+  "dataset": {
+    "name": "MT-LIFT",
+    "version": null,
+    "source_url": "https://github.com/MTDJDSP/MT-LIFT"
+  },
+  "treatment": null,
+  "outcome": null,
+  "evaluation_split": null,
+  "model_frozen_before_test": false,
+  "test_evaluated": false,
+  "n_evaluated": null,
+  "n_test": null,
+  "k_grid_pct": [],
+  "k_primary_pct": null,
+  "estimator": {
+    "name": null,
+    "description": null
+  },
+  "ci_method": {
+    "name": null,
+    "n_bootstrap": null,
+    "unit": null
+  },
+  "propensity": {
+    "type": "unknown",
+    "value": null,
+    "verified": false,
+    "source": null,
+    "notes": "Chưa xác minh cơ chế gán treatment."
+  },
+  "results": [],
+  "auuc": [],
+  "qini_curves": [],
+  "conclusion": {
+    "level": "none",
+    "supports_uplift_over_baselines": null,
+    "text": "Chưa có kết quả đánh giá.",
+    "limitations": []
+  },
+  "diagnostics": null,
+  "error_message": null
+}

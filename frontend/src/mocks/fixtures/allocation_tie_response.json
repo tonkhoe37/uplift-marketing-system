@@ -1,0 +1,97 @@
+{
+  "_note": "Batch có 4 khách với features giống hệt nhau, nhập theo thứ tự C2, C10, c1, C1; k=2. Thứ tự code point: C1 < C10 < C2 < c1 => chọn C1, C10.",
+  "request": {
+    "campaign_id": "cmp_90449357c1b7",
+    "batch_id": "bat_84b3ec28da5d",
+    "method": "response",
+    "variant": null,
+    "seed": 42,
+    "budget": {
+      "k": 2,
+      "k_pct": null
+    }
+  },
+  "response": {
+    "allocation_id": "alc_874fb26fc60a",
+    "campaign_id": "cmp_90449357c1b7",
+    "batch_id": "bat_84b3ec28da5d",
+    "status": "draft",
+    "created_at": "2026-11-20T14:05:42.023Z",
+    "approved_at": null,
+    "method": "response",
+    "variant": null,
+    "seed": 42,
+    "model_version": "mock-2026.11.20",
+    "feature_schema_version": "MOCK-fs-1",
+    "score_type": "conversion_probability",
+    "mock_model": true,
+    "budget": {
+      "k": 2,
+      "k_pct": null
+    },
+    "k_effective": 2,
+    "total_customers": 4,
+    "eligible_customers": 4,
+    "selected_count": 2,
+    "stats": {
+      "average_selected_score": 0.3552325756432707,
+      "min_selected_score": 0.3552325756432707,
+      "max_selected_score": 0.3552325756432707,
+      "positive_score_count": null
+    },
+    "selected_customers": [
+      {
+        "customer_id": "C1",
+        "rank": 1,
+        "score": 0.3552325756432707
+      },
+      {
+        "customer_id": "C10",
+        "rank": 2,
+        "score": 0.3552325756432707
+      }
+    ],
+    "all_customers": [
+      {
+        "customer_id": "C2",
+        "eligible": true,
+        "score": 0.3552325756432707,
+        "p_treated": null,
+        "p_control": null,
+        "rank": null,
+        "selected": false,
+        "reason": "below_top_k"
+      },
+      {
+        "customer_id": "C10",
+        "eligible": true,
+        "score": 0.3552325756432707,
+        "p_treated": null,
+        "p_control": null,
+        "rank": 2,
+        "selected": true,
+        "reason": "selected"
+      },
+      {
+        "customer_id": "c1",
+        "eligible": true,
+        "score": 0.3552325756432707,
+        "p_treated": null,
+        "p_control": null,
+        "rank": null,
+        "selected": false,
+        "reason": "below_top_k"
+      },
+      {
+        "customer_id": "C1",
+        "eligible": true,
+        "score": 0.3552325756432707,
+        "p_treated": null,
+        "p_control": null,
+        "rank": 1,
+        "selected": true,
+        "reason": "selected"
+      }
+    ]
+  }
+}
