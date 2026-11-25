@@ -1,0 +1,61 @@
+# Cấu hình cho dữ liệu THẬT: Criteo Uplift Prediction Dataset v2.1
+# Tải dữ liệu:  python scripts/download_criteo.py   (tạo data/raw/criteo.parquet)
+
+dataset:
+  name: CRITEO-UPLIFT-v2.1
+  short: criteo
+  version: "2.1"
+  source_url: https://ailab.criteo.com/criteo-uplift-prediction-dataset/
+  path: data/raw/criteo.parquet        # .parquet hoặc .csv
+  mock: false                          # true chỉ dùng cho dữ liệu giả
+
+columns:
+  features: [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
+  treatment: treatment                 # cột gán ngẫu nhiên (KHÔNG dùng 'exposure')
+  outcome: conversion                  # outcome chính
+  secondary_outcome: visit             # chỉ phân tích thêm trong báo cáo, không đưa vào API
+  never_features: [treatment, exposure, visit, conversion]
+
+treatment:
+  treatment_value: 1                   # giá trị trong cột treatment ứng với "được can thiệp"
+  control_value: 0
+  treatment_id: T1
+  treatment_code: "1"
+  control_code: "0"
+  label: "Được nhắm quảng cáo (treatment=1) so với không (treatment=0)"
+  verified: true
+  source: "Tài liệu Criteo: treatment 1 = treated, 0 = control"
+
+split:
+  seed: 2026
+  test_frac: 0.20                      # Criteo không có test sẵn -> tách ngẫu nhiên, phân tầng theo (T, Y)
+  val_frac: 0.20                       # tính trên phần còn lại sau khi tách test
+  max_train_rows: 2000000              # lấy mẫu train nếu lớn hơn (KHÔNG lấy mẫu test)
+
+models:
+  lr_C: [0.1, 1.0]
+  hgb_learning_rate: [0.05, 0.1]
+  hgb_max_leaf_nodes: [31, 63]
+  hgb_max_iter: 300
+  random_state: 2026
+
+evaluation:
+  k_grid_pct: [10, 20, 30, 50]
+  k_primary_pct: 20
+  n_bootstrap: 1000
+  bootstrap_seed: 2026
+  qini_step_pct: 5
+  n_calibration_bins: 10
+  random_policy_seeds: 20              # số seed Random dùng để đối chiếu
+  stability_runs: 5
+  stability_seeds: [2026, 2027, 2028, 2029, 2030]
+
+service:
+  feature_schema_version: criteo-v1
+  max_batch_size: 1000
+
+paths:
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+  research_dir: research
+  protocol: research/protocol.md

@@ -1,0 +1,111 @@
+{
+  "k_primary_pct": 20,
+  "default_variant": "s_learner",
+  "runs": [
+    {
+      "seed": 2026,
+      "n_val": 847347,
+      "incremental": {
+        "random": 195.5289129238378,
+        "response": 917.6413999852672,
+        "s_learner": 943.1325388768635,
+        "t_learner": 962.7400610982043
+      },
+      "response": {
+        "delta_vs_random": 722.1124870614294
+      },
+      "s_learner": {
+        "delta_vs_random": 747.6036259530257,
+        "delta_vs_response": 25.49113889159628
+      },
+      "t_learner": {
+        "delta_vs_random": 767.2111481743665,
+        "delta_vs_response": 45.098661112937066
+      }
+    },
+    {
+      "seed": 2027,
+      "n_val": 847347,
+      "incremental": {
+        "random": 195.52891292383782,
+        "response": 910.1904455408859,
+        "s_learner": 821.955595542019,
+        "t_learner": 864.3085155420192
+      },
+      "response": {
+        "delta_vs_random": 714.6615326170481
+      },
+      "s_learner": {
+        "delta_vs_random": 626.4266826181811,
+        "delta_vs_response": -88.23484999886693
+      },
+      "t_learner": {
+        "delta_vs_random": 668.7796026181813,
+        "delta_vs_response": -45.88192999886667
+      }
+    },
+    {
+      "seed": 2028,
+      "n_val": 847347,
+      "incremental": {
+        "random": 195.52891292383785,
+        "response": 955.6807077633598,
+        "s_learner": 953.7203688757304,
+        "t_learner": 958.8181166526895
+      },
+      "response": {
+        "delta_vs_random": 760.1517948395219
+      },
+      "s_learner": {
+        "delta_vs_random": 758.1914559518925,
+        "delta_vs_response": -1.9603388876294048
+      },
+      "t_learner": {
+        "delta_vs_random": 763.2892037288516,
+        "delta_vs_response": 3.137408889329663
+      }
+    },
+    {
+      "seed": 2029,
+      "n_val": 847347,
+      "incremental": {
+        "random": 195.52891292383788,
+        "response": 931.7590399852673,
+        "s_learner": 893.3281977644931,
+        "t_learner": 880.3868277639266
+      },
+      "response": {
+        "delta_vs_random": 736.2301270614295
+      },
+      "s_learner": {
+        "delta_vs_random": 697.7992848406552,
+        "delta_vs_response": -38.43084222077425
+      },
+      "t_learner": {
+        "delta_vs_random": 684.8579148400887,
+        "delta_vs_response": -51.37221222134076
+      }
+    },
+    {
+      "seed": 2030,
+      "n_val": 847347,
+      "incremental": {
+        "random": 195.52891292383785,
+        "response": 934.5041144296489,
+        "s_learner": 840.3869810976377,
+        "t_learner": 865.8771866532561
+      },
+      "response": {
+        "delta_vs_random": 738.975201505811
+      },
+      "s_learner": {
+        "delta_vs_random": 644.8580681737998,
+        "delta_vs_response": -94.11713333201124
+      },
+      "t_learner": {
+        "delta_vs_random": 670.3482737294182,
+        "delta_vs_response": -68.62692777639279
+      }
+    }
+  ]
+}

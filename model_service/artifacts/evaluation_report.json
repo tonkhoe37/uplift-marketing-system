@@ -1,0 +1,931 @@
+{
+  "evaluation_status": "completed",
+  "mock": false,
+  "generated_at": "2026-11-25T10:58:51Z",
+  "model_version": "criteo-s-lr-20261125",
+  "dataset": {
+    "name": "CRITEO-UPLIFT-v2.1",
+    "version": "2.1",
+    "source_url": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/"
+  },
+  "treatment": {
+    "treatment_id": "T1",
+    "treatment_code": "1",
+    "control_code": "0",
+    "label": "Được nhắm quảng cáo (treatment=1) so với không (treatment=0)",
+    "verified": true
+  },
+  "outcome": "conversion",
+  "evaluation_split": "test",
+  "model_frozen_before_test": true,
+  "test_evaluated": true,
+  "n_evaluated": 2795919,
+  "n_test": 2795919,
+  "k_grid_pct": [
+    10,
+    20,
+    30,
+    50
+  ],
+  "k_primary_pct": 20,
+  "estimator": {
+    "name": "ipw",
+    "description": "u_i = T_i·Y_i/e − (1−T_i)·Y_i/(1−e); Incremental@K = Σ u_i trên các khách được chọn. e hằng số (dữ liệu RCT)."
+  },
+  "ci_method": {
+    "name": "paired_bootstrap",
+    "n_bootstrap": 1000,
+    "unit": "customer"
+  },
+  "propensity": {
+    "type": "constant",
+    "value": 0.8500004250002124,
+    "verified": true,
+    "source": "Tỷ lệ T=1 trên tập train",
+    "notes": "e trên train = 0.8500; trên test = 0.8500"
+  },
+  "results": [
+    {
+      "method": "random",
+      "variant": null,
+      "target_k_pct": 10,
+      "k": 279592,
+      "k_pct": 10.000003576641527,
+      "selected_count": 279592,
+      "incremental_conversions_at_k": 321.7628534112119,
+      "ci95_lower": 278.54576599242165,
+      "ci95_upper": 359.6845340544283,
+      "delta_vs_random": null,
+      "delta_vs_response": null
+    },
+    {
+      "method": "random",
+      "variant": null,
+      "target_k_pct": 20,
+      "k": 559184,
+      "k_pct": 20.000007153283054,
+      "selected_count": 559184,
+      "incremental_conversions_at_k": 643.5257068224238,
+      "ci95_lower": 557.0905612166471,
+      "ci95_upper": 719.3690359411122,
+      "delta_vs_random": null,
+      "delta_vs_response": null
+    },
+    {
+      "method": "random",
+      "variant": null,
+      "target_k_pct": 30,
+      "k": 838776,
+      "k_pct": 30.00001072992458,
+      "selected_count": 838776,
+      "incremental_conversions_at_k": 965.2885602336356,
+      "ci95_lower": 835.6353564408727,
+      "ci95_upper": 1079.0535378277962,
+      "delta_vs_random": null,
+      "delta_vs_response": null
+    },
+    {
+      "method": "random",
+      "variant": null,
+      "target_k_pct": 50,
+      "k": 1397960,
+      "k_pct": 50.00001788320763,
+      "selected_count": 1397960,
+      "incremental_conversions_at_k": 1608.8142670560594,
+      "ci95_lower": 1392.7249468893235,
+      "ci95_upper": 1798.422541601164,
+      "delta_vs_random": null,
+      "delta_vs_response": null
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "target_k_pct": 10,
+      "k": 279592,
+      "k_pct": 10.000003576641527,
+      "selected_count": 279592,
+      "incremental_conversions_at_k": 3033.316527734461,
+      "ci95_lower": 2646.600140370914,
+      "ci95_upper": 3398.1894498749807,
+      "delta_vs_random": {
+        "value": 2711.553674323249,
+        "ci95_lower": 2359.470679337016,
+        "ci95_upper": 3041.2948617543902
+      },
+      "delta_vs_response": null
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "target_k_pct": 20,
+      "k": 559184,
+      "k_pct": 20.000007153283054,
+      "selected_count": 559184,
+      "incremental_conversions_at_k": 3121.1580432855462,
+      "ci95_lower": 2711.578954477627,
+      "ci95_upper": 3497.315804066488,
+      "delta_vs_random": {
+        "value": 2477.6323364631226,
+        "ci95_lower": 2154.855275860875,
+        "ci95_upper": 2783.943731844287
+      },
+      "delta_vs_response": null
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "target_k_pct": 30,
+      "k": 838776,
+      "k_pct": 30.00001072992458,
+      "selected_count": 838776,
+      "incremental_conversions_at_k": 3131.745673283847,
+      "ci95_lower": 2713.6863421152134,
+      "ci95_upper": 3513.3738395642868,
+      "delta_vs_random": {
+        "value": 2166.4571130502113,
+        "ci95_lower": 1875.1930958459925,
+        "ci95_upper": 2443.680129757622
+      },
+      "delta_vs_response": null
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "target_k_pct": 50,
+      "k": 1397960,
+      "k_pct": 50.00001788320763,
+      "selected_count": 1397960,
+      "incremental_conversions_at_k": 3189.7845710608062,
+      "ci95_lower": 2767.352467502663,
+      "ci95_upper": 3582.4129118417413,
+      "delta_vs_random": {
+        "value": 1580.9703040047468,
+        "ci95_lower": 1373.4847297753352,
+        "ci95_upper": 1782.9363192311944
+      },
+      "delta_vs_response": null
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "target_k_pct": 10,
+      "k": 279592,
+      "k_pct": 10.000003576641527,
+      "selected_count": 279592,
+      "incremental_conversions_at_k": 2800.768468847965,
+      "ci95_lower": 2435.2677565955373,
+      "ci95_upper": 3156.631765461218,
+      "delta_vs_random": {
+        "value": 2479.005615436753,
+        "ci95_lower": 2146.7163773301936,
+        "ci95_upper": 2803.1469993783853
+      },
+      "delta_vs_response": {
+        "value": -232.54805888649616,
+        "ci95_lower": -361.21509844328443,
+        "ci95_upper": -90.13596871870104
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "target_k_pct": 20,
+      "k": 559184,
+      "k_pct": 20.000007153283054,
+      "selected_count": 559184,
+      "incremental_conversions_at_k": 2938.0218577327614,
+      "ci95_lower": 2540.325302592054,
+      "ci95_upper": 3310.620863430552,
+      "delta_vs_random": {
+        "value": 2294.4961509103377,
+        "ci95_lower": 1979.764244630501,
+        "ci95_upper": 2588.3994297014256
+      },
+      "delta_vs_response": {
+        "value": -183.1361855527848,
+        "ci95_lower": -295.7148528591602,
+        "ci95_upper": -52.537880524045676
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "target_k_pct": 30,
+      "k": 838776,
+      "k_pct": 30.00001072992458,
+      "selected_count": 838776,
+      "incremental_conversions_at_k": 3010.57026328668,
+      "ci95_lower": 2625.794681422079,
+      "ci95_upper": 3382.727796066952,
+      "delta_vs_random": {
+        "value": 2045.2817030530446,
+        "ci95_lower": 1770.9945239282792,
+        "ci95_upper": 2311.153262099534
+      },
+      "delta_vs_response": {
+        "value": -121.17540999716675,
+        "ci95_lower": -236.47967169274705,
+        "ci95_upper": -10.528071496196546
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "target_k_pct": 50,
+      "k": 1397960,
+      "k_pct": 50.00001788320763,
+      "selected_count": 1397960,
+      "incremental_conversions_at_k": 3067.040423285547,
+      "ci95_lower": 2677.196390393664,
+      "ci95_upper": 3433.3259244283913,
+      "delta_vs_random": {
+        "value": 1458.2261562294877,
+        "ci95_lower": 1256.235604863031,
+        "ci95_upper": 1654.1681961205402
+      },
+      "delta_vs_response": {
+        "value": -122.74414777525908,
+        "ci95_lower": -229.42079002585956,
+        "ci95_upper": -19.214519441142386
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "target_k_pct": 10,
+      "k": 279592,
+      "k_pct": 10.000003576641527,
+      "selected_count": 279592,
+      "incremental_conversions_at_k": 2927.8267621799764,
+      "ci95_lower": 2541.414025676785,
+      "ci95_upper": 3294.5039344325405,
+      "delta_vs_random": {
+        "value": 2606.0639087687646,
+        "ci95_lower": 2261.018904236368,
+        "ci95_upper": 2936.885028072629
+      },
+      "delta_vs_response": {
+        "value": -105.48976555448462,
+        "ci95_lower": -209.80372777752135,
+        "ci95_upper": 9.471248501852225
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "target_k_pct": 20,
+      "k": 559184,
+      "k_pct": 20.000007153283054,
+      "selected_count": 559184,
+      "incremental_conversions_at_k": 3043.9034910642063,
+      "ci95_lower": 2635.2752666171027,
+      "ci95_upper": 3427.6102449006125,
+      "delta_vs_random": {
+        "value": 2400.3777842417826,
+        "ci95_lower": 2072.899915613536,
+        "ci95_upper": 2713.5225547133628
+      },
+      "delta_vs_response": {
+        "value": -77.25455222133996,
+        "ci95_lower": -167.86261394429724,
+        "ci95_upper": 4.343622306952041
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "target_k_pct": 30,
+      "k": 838776,
+      "k_pct": 30.00001072992458,
+      "selected_count": 838776,
+      "incremental_conversions_at_k": 3114.4911577293624,
+      "ci95_lower": 2716.4021381433536,
+      "ci95_upper": 3491.1387632315177,
+      "delta_vs_random": {
+        "value": 2149.202597495727,
+        "ci95_lower": 1868.6812051190755,
+        "ci95_upper": 2420.968120618088
+      },
+      "delta_vs_response": {
+        "value": -17.254515554484442,
+        "ci95_lower": -94.51940280510732,
+        "ci95_upper": 62.74551444571152
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "target_k_pct": 50,
+      "k": 1397960,
+      "k_pct": 50.00001788320763,
+      "selected_count": 1397960,
+      "incremental_conversions_at_k": 3095.6670377276614,
+      "ci95_lower": 2681.9408571696613,
+      "ci95_upper": 3473.422696369295,
+      "delta_vs_random": {
+        "value": 1486.852770671602,
+        "ci95_lower": 1273.2936565199382,
+        "ci95_upper": 1680.7844562134735
+      },
+      "delta_vs_response": {
+        "value": -94.11753333314482,
+        "ci95_lower": -158.43131722227372,
+        "ci95_upper": -33.715490527284906
+      }
+    }
+  ],
+  "auuc": [
+    {
+      "method": "random",
+      "variant": null,
+      "value": 1608.81423828531,
+      "definition": "Diện tích hình thang dưới đường Qini ở trên, trục x chuẩn hóa về [0, 1]."
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "value": 3071.265895257626,
+      "definition": "Diện tích hình thang dưới đường Qini ở trên, trục x chuẩn hóa về [0, 1]."
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "value": 2948.6785279265746,
+      "definition": "Diện tích hình thang dưới đường Qini ở trên, trục x chuẩn hóa về [0, 1]."
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "value": 3011.481772535793,
+      "definition": "Diện tích hình thang dưới đường Qini ở trên, trục x chuẩn hóa về [0, 1]."
+    }
+  ],
+  "qini_curves": [
+    {
+      "method": "random",
+      "variant": null,
+      "x_pct": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "y": [
+        0.0,
+        160.88142670560595,
+        321.7628534112119,
+        482.6442801168178,
+        643.5257068224238,
+        804.4071335280297,
+        965.2885602336356,
+        1126.1699869392417,
+        1287.0514136448476,
+        1447.9328403504535,
+        1608.8142670560594,
+        1769.6956937616653,
+        1930.5771204672712,
+        2091.4585471728774,
+        2252.3399738784833,
+        2413.221400584089,
+        2574.102827289695,
+        2734.984253995301,
+        2895.865680700907,
+        3056.747107406513,
+        3217.627383282147
+      ],
+      "y_unit": "incremental_conversions",
+      "definition": "Cumulative incremental conversions (IPW), KHÔNG trừ baseline: y(x) = Σ u_i của top x% khách khi xếp TOÀN BỘ tập theo score giảm dần (không áp quy tắc score > 0). Random = giá trị kỳ vọng."
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "x_pct": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "y": [
+        0.0,
+        2746.2593810722087,
+        3033.316527734447,
+        3061.1585399534783,
+        3121.1580432854666,
+        3160.3734210624116,
+        3131.745673283744,
+        3138.8043599500274,
+        3156.8434777275484,
+        3173.3139910606887,
+        3189.784571060687,
+        3196.8433910606864,
+        3191.7453099494483,
+        3211.7452999494462,
+        3196.8432577269705,
+        3206.64715217135,
+        3218.411852171349,
+        3231.3530221713477,
+        3221.54906106011,
+        3228.6078810601093,
+        3217.627383282014
+      ],
+      "y_unit": "incremental_conversions",
+      "definition": "Cumulative incremental conversions (IPW), KHÔNG trừ baseline: y(x) = Σ u_i của top x% khách khi xếp TOÀN BỘ tập theo score giảm dần (không áp quy tắc score > 0). Random = giá trị kỳ vọng."
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "x_pct": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "y": [
+        0.0,
+        2529.790101075627,
+        2800.7684688479576,
+        2910.9637144012704,
+        2938.021857732688,
+        3019.198021065248,
+        3010.5702632865787,
+        2997.2366921747675,
+        3018.4130855079075,
+        3046.256164396666,
+        3067.0404232854253,
+        3091.354092174184,
+        3106.255934396086,
+        3098.8048466179903,
+        3118.8048366179883,
+        3121.9420455067493,
+        3119.196904395511,
+        3119.196837728653,
+        3121.157576617414,
+        3129.785001061794,
+        3217.627383281967
+      ],
+      "y_unit": "incremental_conversions",
+      "definition": "Cumulative incremental conversions (IPW), KHÔNG trừ baseline: y(x) = Σ u_i của top x% khách khi xếp TOÀN BỘ tập theo score giảm dần (không áp quy tắc score > 0). Random = giá trị kỳ vọng."
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "x_pct": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "y": [
+        0.0,
+        2649.0052388519543,
+        2927.8267621799037,
+        3023.5119666214055,
+        3043.9034910640626,
+        3074.8835121741504,
+        3114.491157729192,
+        3107.8242721729994,
+        3102.3339232836647,
+        3097.6279099499493,
+        3095.6670377274722,
+        3114.0983566162317,
+        3132.5296755049912,
+        3141.5492343937517,
+        3154.882538838131,
+        3152.1373977268927,
+        3151.745196615654,
+        3172.1373210600327,
+        3178.019671060032,
+        3186.647095504412,
+        3217.6273832819315
+      ],
+      "y_unit": "incremental_conversions",
+      "definition": "Cumulative incremental conversions (IPW), KHÔNG trừ baseline: y(x) = Σ u_i của top x% khách khi xếp TOÀN BỘ tập theo score giảm dần (không áp quy tắc score > 0). Random = giá trị kỳ vọng."
+    }
+  ],
+  "stability": [
+    {
+      "method": "random",
+      "variant": null,
+      "k_pct": 20.0,
+      "n_runs": 20,
+      "positive_delta_vs_random_runs": null,
+      "positive_delta_vs_response_runs": null,
+      "notes": "Random chạy 20 seed trên tập test: K=10%: TB 301.43, min 150.19, max 433.72 (kỳ vọng 321.76); K=20%: TB 611.68, min 474.90, max 756.07 (kỳ vọng 643.53); K=30%: TB 949.50, min 795.29, max 1152.15 (kỳ vọng 965.29); K=50%: TB 1609.28, min 1380.38, max 1757.25 (kỳ vọng 1608.81)"
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "k_pct": 20.0,
+      "n_runs": 5,
+      "positive_delta_vs_random_runs": 5,
+      "positive_delta_vs_response_runs": null,
+      "notes": "Chia lại train/validation, đo trên validation. Đếm số lần Δ > 0, không đồng nghĩa có ý nghĩa thống kê."
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "k_pct": 20.0,
+      "n_runs": 5,
+      "positive_delta_vs_random_runs": 5,
+      "positive_delta_vs_response_runs": 1,
+      "notes": "Chia lại train/validation, đo trên validation."
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "k_pct": 20.0,
+      "n_runs": 5,
+      "positive_delta_vs_random_runs": 5,
+      "positive_delta_vs_response_runs": 2,
+      "notes": "Chia lại train/validation, đo trên validation."
+    }
+  ],
+  "runtime": [
+    {
+      "method": "random",
+      "variant": null,
+      "train_seconds": null,
+      "score_ms_per_1k_rows": 2.424,
+      "peak_ram_mb": null,
+      "environment": "Windows AMD64, 12 CPU, Python 3.13.14",
+      "notes": "Không cần train."
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "train_seconds": 8.78,
+      "score_ms_per_1k_rows": 2.759,
+      "peak_ram_mb": null,
+      "environment": "Windows AMD64, 12 CPU, Python 3.13.14",
+      "notes": "Mô hình nền hgb {'learning_rate': 0.05, 'max_leaf_nodes': 63, 'max_iter': 300}"
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "train_seconds": 6.72,
+      "score_ms_per_1k_rows": 0.927,
+      "peak_ram_mb": null,
+      "environment": "Windows AMD64, 12 CPU, Python 3.13.14",
+      "notes": "Mô hình nền lr {'C': 1.0}"
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "train_seconds": 3.56,
+      "score_ms_per_1k_rows": 0.61,
+      "peak_ram_mb": null,
+      "environment": "Windows AMD64, 12 CPU, Python 3.13.14",
+      "notes": "Mô hình nền lr {'C': 0.1}"
+    }
+  ],
+  "diagnostics": {
+    "randomization_check": {
+      "n_treated": 2376531,
+      "n_control": 419388,
+      "treatment_rate": 0.8499999463503771,
+      "max_abs_smd": 0.048475766811509946,
+      "n_features_smd_gt_0_1": 0,
+      "passed": true
+    },
+    "ate": {
+      "value": 0.0011508378971446258,
+      "ci95_lower": 0.00100017185445141,
+      "ci95_upper": 0.0013015039398378415
+    },
+    "response_model_auc": 0.9542928036892627,
+    "uplift_calibration": [
+      {
+        "method": "uplift",
+        "variant": "s_learner",
+        "n_bins": 10,
+        "bins": [
+          {
+            "bin": 1,
+            "n_treated": 241284,
+            "n_control": 38308,
+            "predicted_uplift_mean": 0.007923239032872164,
+            "observed_uplift": 0.008164474147747961,
+            "ci95_lower": 0.006728265437616148,
+            "ci95_upper": 0.009600682857879773
+          },
+          {
+            "bin": 2,
+            "n_treated": 238136,
+            "n_control": 41456,
+            "predicted_uplift_mean": 0.0004675069320341494,
+            "observed_uplift": 0.00046872388415069373,
+            "ci95_lower": 4.700250188847163e-05,
+            "ci95_upper": 0.0008904452664129158
+          },
+          {
+            "bin": 3,
+            "n_treated": 237231,
+            "n_control": 42361,
+            "predicted_uplift_mean": 0.00018972694475146795,
+            "observed_uplift": 0.00026722574428402715,
+            "ci95_lower": 2.8805076876874352e-06,
+            "ci95_upper": 0.0005315709808803668
+          },
+          {
+            "bin": 4,
+            "n_treated": 236978,
+            "n_control": 42614,
+            "predicted_uplift_mean": 9.59738834529255e-05,
+            "observed_uplift": 3.437235562710807e-05,
+            "ci95_lower": -0.00015400598199551103,
+            "ci95_upper": 0.00022275069324972718
+          },
+          {
+            "bin": 5,
+            "n_treated": 236847,
+            "n_control": 42745,
+            "predicted_uplift_mean": 4.4844643086542764e-05,
+            "observed_uplift": 0.00017663844146477545,
+            "ci95_lower": 6.35432942155196e-05,
+            "ci95_upper": 0.0002897335887140313
+          },
+          {
+            "bin": 6,
+            "n_treated": 237011,
+            "n_control": 42581,
+            "predicted_uplift_mean": -2.0699147610459104e-06,
+            "observed_uplift": 0.0001436100127027734,
+            "ci95_lower": 2.830612740908412e-06,
+            "ci95_upper": 0.00028438941266463837
+          },
+          {
+            "bin": 7,
+            "n_treated": 237476,
+            "n_control": 42116,
+            "predicted_uplift_mean": -5.280652799330434e-05,
+            "observed_uplift": 4.5507395428883766e-05,
+            "ci95_lower": -7.061081870696116e-05,
+            "ci95_upper": 0.0001616256095647287
+          },
+          {
+            "bin": 8,
+            "n_treated": 237289,
+            "n_control": 42303,
+            "predicted_uplift_mean": -8.432529759137643e-05,
+            "observed_uplift": 2.372276673934926e-06,
+            "ci95_lower": -9.8398034061273e-05,
+            "ci95_upper": 0.00010314258740914285
+          },
+          {
+            "bin": 9,
+            "n_treated": 237394,
+            "n_control": 42198,
+            "predicted_uplift_mean": -0.00011001142935522694,
+            "observed_uplift": 7.88316346203165e-06,
+            "ci95_lower": -0.00010538615483036775,
+            "ci95_upper": 0.00012115248175443105
+          },
+          {
+            "bin": 10,
+            "n_treated": 236885,
+            "n_control": 42706,
+            "predicted_uplift_mean": -0.00021892781765204625,
+            "observed_uplift": 0.00036284696904276866,
+            "ci95_lower": 6.645524751530587e-05,
+            "ci95_upper": 0.0006592386905702315
+          }
+        ]
+      },
+      {
+        "method": "uplift",
+        "variant": "t_learner",
+        "n_bins": 10,
+        "bins": [
+          {
+            "bin": 1,
+            "n_treated": 241547,
+            "n_control": 38045,
+            "predicted_uplift_mean": 0.008142293241803161,
+            "observed_uplift": 0.008407611910275052,
+            "ci95_lower": 0.006940355837591838,
+            "ci95_upper": 0.009874867982958266
+          },
+          {
+            "bin": 2,
+            "n_treated": 237927,
+            "n_control": 41665,
+            "predicted_uplift_mean": 0.0006664799071499134,
+            "observed_uplift": 0.0004010673231276804,
+            "ci95_lower": -4.450550194197797e-05,
+            "ci95_upper": 0.0008466401481973388
+          },
+          {
+            "bin": 3,
+            "n_treated": 237409,
+            "n_control": 42183,
+            "predicted_uplift_mean": 0.00034180123883888246,
+            "observed_uplift": 0.0002566299083484688,
+            "ci95_lower": 1.4236103438660676e-06,
+            "ci95_upper": 0.0005118362063530715
+          },
+          {
+            "bin": 4,
+            "n_treated": 237145,
+            "n_control": 42447,
+            "predicted_uplift_mean": 0.00023823456309639328,
+            "observed_uplift": -3.785212089243772e-05,
+            "ci95_lower": -0.00024304238983603415,
+            "ci95_upper": 0.0001673381480511587
+          },
+          {
+            "bin": 5,
+            "n_treated": 236845,
+            "n_control": 42747,
+            "predicted_uplift_mean": 0.00018117298297725152,
+            "observed_uplift": -1.860384360062887e-05,
+            "ci95_lower": -0.0001751585247931119,
+            "ci95_upper": 0.00013795083759185416
+          },
+          {
+            "bin": 6,
+            "n_treated": 237106,
+            "n_control": 42486,
+            "predicted_uplift_mean": 0.00014443898246067332,
+            "observed_uplift": 0.00013359757934297618,
+            "ci95_lower": 2.314025876265304e-05,
+            "ci95_upper": 0.00024405489992329932
+          },
+          {
+            "bin": 7,
+            "n_treated": 237160,
+            "n_control": 42432,
+            "predicted_uplift_mean": 0.00011864651760281083,
+            "observed_uplift": 8.109489822629623e-05,
+            "ci95_lower": -1.3025641107708132e-05,
+            "ci95_upper": 0.0001752154375603006
+          },
+          {
+            "bin": 8,
+            "n_treated": 237180,
+            "n_control": 42412,
+            "predicted_uplift_mean": 9.989088055730877e-05,
+            "observed_uplift": -9.988788300889382e-06,
+            "ci95_lower": -0.00010952371294159967,
+            "ci95_upper": 8.95461363398209e-05
+          },
+          {
+            "bin": 9,
+            "n_treated": 237319,
+            "n_control": 42273,
+            "predicted_uplift_mean": 8.316707129448719e-05,
+            "observed_uplift": 9.432889220688157e-05,
+            "ci95_lower": 3.061711242457248e-05,
+            "ci95_upper": 0.00015804067198919066
+          },
+          {
+            "bin": 10,
+            "n_treated": 236893,
+            "n_control": 42698,
+            "predicted_uplift_mean": 5.386210320544872e-05,
+            "observed_uplift": 0.00014462003314424606,
+            "ci95_lower": 2.305878803088021e-05,
+            "ci95_upper": 0.00026618127825761193
+          }
+        ]
+      }
+    ],
+    "quality_checks": [
+      {
+        "id": "Q1",
+        "label": "Ngẫu nhiên hóa hợp lệ (cân bằng T/C)",
+        "passed": true,
+        "value": 0.0485,
+        "threshold": "max |SMD| < 0.1",
+        "notes": "Tính trên 2795919 dòng tập test, 12 feature."
+      },
+      {
+        "id": "Q2",
+        "label": "Can thiệp có tác động trung bình (ATE)",
+        "passed": true,
+        "value": 0.001151,
+        "threshold": "cận dưới CI 95% của ATE > 0",
+        "notes": "ATE = 0.001151, CI95 [0.001000, 0.001302]. Chỉ mang tính thông tin."
+      },
+      {
+        "id": "Q3",
+        "label": "Response model học được tín hiệu",
+        "passed": true,
+        "value": 0.9543,
+        "threshold": "AUC >= 0.60",
+        "notes": "AUC của Response model trên nhóm T=1 của tập đánh giá."
+      },
+      {
+        "id": "Q4",
+        "label": "Uplift xếp hạng đúng hướng (calibration theo decile)",
+        "passed": true,
+        "value": "bin1=0.00816, bin10=0.00036, spearman=0.576",
+        "threshold": "observed(bin1) > observed(bin10) và Spearman > 0",
+        "notes": "Xét cho default_variant = s_learner."
+      },
+      {
+        "id": "Q5",
+        "label": "AUUC Uplift > AUUC Random",
+        "passed": true,
+        "value": 2948.6785,
+        "threshold": "> AUUC Random = 1608.8142",
+        "notes": "Xét cho default_variant = s_learner."
+      },
+      {
+        "id": "Q6",
+        "label": "Giả thuyết chính: Δ Incremental@20% (Uplift − Response) > 0",
+        "passed": false,
+        "value": -183.1362,
+        "threshold": "cận dưới CI 95% > 0 (CI: [-295.7149, -52.5379])",
+        "notes": "Δ Incremental@20% của s_learner so với Response trên tập test."
+      },
+      {
+        "id": "Q7",
+        "label": "Ổn định qua 5 lần chia lại train/validation",
+        "passed": false,
+        "value": "1/5",
+        "threshold": ">= 4/5 lần Δ > 0 (đo trên validation)",
+        "notes": "Chia lại train/validation, đo trên validation."
+      }
+    ]
+  },
+  "conclusion": {
+    "level": "no_improvement",
+    "supports_uplift_over_baselines": false,
+    "text": "Tại K = 20%, Uplift (s_learner) tạo thêm ước lượng 2938.02 chuyển đổi; Δ so với Response = -183.14 (CI95 [-295.71, -52.54]), Δ so với Random = 2294.50 (CI95 [1979.76, 2588.40]). Uplift không tốt hơn Response tại K chính.",
+    "limitations": [
+      "Feature ẩn danh nên không diễn giải được ý nghĩa nghiệp vụ của từng biến.",
+      "Không có dữ liệu chi phí nên không tính ROI hay lợi nhuận ròng.",
+      "Kết quả là đánh giá offline trên dữ liệu thử nghiệm; chỉ có giá trị trong bối cảnh dataset.",
+      "Treatment là việc được chỉ định can thiệp, nên hiệu ứng đo được là ITT."
+    ]
+  },
+  "error_message": null
+}

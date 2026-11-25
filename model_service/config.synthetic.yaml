@@ -1,0 +1,62 @@
+# Cấu hình cho DỮ LIỆU GIẢ có cấu trúc giống Criteo — chỉ để chạy thử toàn bộ luồng.
+# Sinh dữ liệu:  python scripts/make_synthetic.py
+# Mọi kết quả từ cấu hình này có mock = true, KHÔNG dùng cho báo cáo.
+
+dataset:
+  name: SYNTHETIC_DEMO_NOT_CRITEO
+  short: synth
+  version: null
+  source_url: null
+  path: data/synthetic/criteo_like.parquet
+  mock: true
+
+columns:
+  features: [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
+  treatment: treatment
+  outcome: conversion
+  secondary_outcome: visit
+  never_features: [treatment, exposure, visit, conversion]
+
+treatment:
+  treatment_value: 1
+  control_value: 0
+  treatment_id: T1
+  treatment_code: "1"
+  control_code: "0"
+  label: "MOCK — treatment=1 so với control=0 (dữ liệu giả)"
+  verified: false
+  source: "Dữ liệu giả lập do scripts/make_synthetic.py sinh ra"
+
+split:
+  seed: 2026
+  test_frac: 0.20
+  val_frac: 0.20
+  max_train_rows: 2000000
+
+models:
+  lr_C: [0.1, 1.0]
+  hgb_learning_rate: [0.1]
+  hgb_max_leaf_nodes: [31]
+  hgb_max_iter: 150
+  random_state: 2026
+
+evaluation:
+  k_grid_pct: [10, 20, 30, 50]
+  k_primary_pct: 20
+  n_bootstrap: 300
+  bootstrap_seed: 2026
+  qini_step_pct: 5
+  n_calibration_bins: 10
+  random_policy_seeds: 20
+  stability_runs: 5
+  stability_seeds: [2026, 2027, 2028, 2029, 2030]
+
+service:
+  feature_schema_version: synth-v1
+  max_batch_size: 1000
+
+paths:
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+  research_dir: research
+  protocol: research/protocol.md
