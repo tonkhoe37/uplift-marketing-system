@@ -1,0 +1,527 @@
+openapi: 3.1.0
+info:
+  title: Uplift Model Service API (Backend -> Model)
+  version: "1.1.0"
+  description: |
+    Hợp đồng giữa Backend (Người 2) và Model Service (Người 1).
+    - Chỉ Backend gọi các endpoint này. Frontend KHÔNG gọi trực tiếp.
+    - Model Service nạp artifact khi khởi động, KHÔNG train ở bất kỳ endpoint nào.
+    - Model Service KHÔNG chọn Top-K; chỉ trả score.
+    - Mọi lỗi dùng envelope `ApiError`.
+    Tài liệu diễn giải: TONG_HOP_DE_TAI.md.
+servers:
+  - url: http://localhost:8001
+    description: Local (MODEL_BASE_URL)
+
+paths:
+  /health:
+    get:
+      operationId: modelHealth
+      summary: M1 - Liveness + readiness (dùng cho Docker healthcheck)
+      description: Luôn trả 200 nếu tiến trình còn sống. `ready=false` khi chưa nạp được artifact.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelHealth" }
+              example: { status: ok, ready: true, model_version: "mock-2026.11.20" }
+
+  /v1/info:
+    get:
+      operationId: modelInfo
+      summary: M2 - Metadata model, feature schema, treatment/control, phương pháp hỗ trợ
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelInfo" }
+        default:
+          $ref: "#/components/responses/Error"
+
+  /v1/predict:
+    post:
+      operationId: modelPredict
+      summary: M3 - Chấm điểm theo batch (<= max_batch_size khách / request)
+      description: |
+        Trả đúng 1 score cho mỗi customer, ĐÚNG THỨ TỰ request, không thêm/thiếu/trùng.
+        Score luôn hữu hạn (không NaN/Infinity).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PredictRequest" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PredictResponse" }
+        "400": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "415": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "503": { $ref: "#/components/responses/Error" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /v1/evaluation:
+    get:
+      operationId: modelEvaluation
+      summary: M4 - Báo cáo đánh giá offline (tính sẵn, chỉ đọc)
+      description: |
+        Trả `pending` khi chưa có kết quả thật; `completed` + `mock=false` chỉ khi có số đo thật;
+        `failed` khi không thể đánh giá. Backend chuyển tiếp nguyên văn sang FE.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EvaluationReport" }
+        default: { $ref: "#/components/responses/Error" }
+
+components:
+  responses:
+    Error:
+      description: Lỗi chuẩn hóa
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ApiError" }
+
+  schemas:
+    # ---------------------------------------------------------------- common
+    ApiError:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, details]
+          properties:
+            code:
+              type: string
+              description: Mã lỗi trong bảng TONG_HOP_DE_TAI.md mục 4.2
+              examples: [INVALID_FEATURE_SCHEMA]
+            message: { type: string }
+            details: { type: object }
+
+    CustomerId:
+      type: string
+      minLength: 1
+      maxLength: 128
+      description: Chuỗi case-sensitive, giữ nguyên ký tự, không trim, không parse thành số.
+
+    FeatureMap:
+      type: object
+      description: "{tên_feature: số hữu hạn | null}. Key thừa bị bỏ qua. null => Model impute."
+      additionalProperties:
+        type: [number, "null"]
+
+    Method:
+      type: string
+      enum: [random, response, uplift]
+
+    UpliftVariant:
+      type: string
+      enum: [default, s_learner, t_learner]
+
+    ScoreType:
+      type: string
+      enum: [random_priority, conversion_probability, uplift_probability_delta]
+
+    TreatmentInfo:
+      type: object
+      required: [treatment_id, treatment_code, control_code, label, verified]
+      properties:
+        treatment_id:
+          type: string
+          description: ID dùng trong toàn hệ thống (campaign.treatment_id phải khớp)
+        treatment_code: { type: string, description: Mã treatment gốc trong dataset }
+        control_code: { type: string, description: Mã control gốc trong dataset }
+        label: { type: string }
+        verified:
+          type: boolean
+          description: true chỉ khi Người 1 đã xác minh ý nghĩa treatment/control (cổng G1)
+
+    DatasetInfo:
+      type: object
+      required: [name, version]
+      properties:
+        name: { type: string, examples: [MT-LIFT, SYNTHETIC_DEMO_NOT_MT_LIFT] }
+        version: { type: [string, "null"] }
+        source_url: { type: [string, "null"] }
+
+    FeatureSpec:
+      type: object
+      required: [name, type, required]
+      properties:
+        name: { type: string }
+        type: { type: string, enum: [number] }
+        required:
+          type: boolean
+          description: Key bắt buộc phải CÓ MẶT (giá trị vẫn được phép null)
+        description: { type: [string, "null"] }
+
+    MethodSpec:
+      type: object
+      required: [method, variants, default_variant, score_type, score_range]
+      properties:
+        method: { $ref: "#/components/schemas/Method" }
+        variants:
+          type: array
+          items: { type: string, enum: [s_learner, t_learner] }
+          description: Rỗng với random/response
+        default_variant:
+          type: [string, "null"]
+          enum: [s_learner, t_learner, null]
+          description: Variant mà "default" được resolve thành (chọn theo validation)
+        score_type: { $ref: "#/components/schemas/ScoreType" }
+        score_range:
+          type: array
+          items: { type: number }
+          minItems: 2
+          maxItems: 2
+
+    # ---------------------------------------------------------------- M1/M2
+    ModelHealth:
+      type: object
+      required: [status, ready, model_version]
+      properties:
+        status: { type: string, enum: [ok] }
+        ready: { type: boolean }
+        model_version: { type: [string, "null"] }
+
+    ModelInfo:
+      type: object
+      required:
+        - service
+        - mock
+        - ready
+        - model_version
+        - feature_schema_version
+        - dataset
+        - treatment
+        - outcome
+        - methods
+        - features
+        - max_batch_size
+      properties:
+        service: { type: string }
+        mock:
+          type: boolean
+          description: true nếu đây là mock server/score giả lập
+        ready:
+          type: boolean
+          description: Phản ánh việc artifact đã nạp được, KHÔNG phải trạng thái báo cáo đánh giá
+        model_version: { type: string }
+        feature_schema_version: { type: string }
+        dataset: { $ref: "#/components/schemas/DatasetInfo" }
+        treatment: { $ref: "#/components/schemas/TreatmentInfo" }
+        outcome: { type: string, examples: [conversion] }
+        methods:
+          type: array
+          minItems: 3
+          items: { $ref: "#/components/schemas/MethodSpec" }
+        features:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/FeatureSpec" }
+        max_batch_size: { type: integer, minimum: 1, maximum: 1000 }
+
+    # ---------------------------------------------------------------- M3
+    PredictCustomer:
+      type: object
+      required: [customer_id, features]
+      properties:
+        customer_id: { $ref: "#/components/schemas/CustomerId" }
+        features: { $ref: "#/components/schemas/FeatureMap" }
+
+    PredictRequest:
+      type: object
+      required: [method, customers]
+      properties:
+        method: { $ref: "#/components/schemas/Method" }
+        variant:
+          description: null/bỏ qua với random & response; uplift => default|s_learner|t_learner (null = default)
+          oneOf:
+            - { $ref: "#/components/schemas/UpliftVariant" }
+            - { type: "null" }
+        seed:
+          type: integer
+          default: 42
+          description: Chỉ dùng cho random
+        expected_feature_schema_version:
+          type: string
+          description: Backend LUÔN gửi. Khác version đang nạp => 422 INVALID_FEATURE_SCHEMA
+        customers:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: { $ref: "#/components/schemas/PredictCustomer" }
+
+    PredictScore:
+      type: object
+      required: [customer_id, score, p_treated, p_control]
+      properties:
+        customer_id: { $ref: "#/components/schemas/CustomerId" }
+        score: { type: number }
+        p_treated:
+          type: [number, "null"]
+          description: Uplift - P(Y=1|X,T=1) dự đoán; null với random/response
+        p_control:
+          type: [number, "null"]
+          description: Uplift - P(Y=1|X,T=0) dự đoán; null với random/response
+
+    PredictResponse:
+      type: object
+      required: [method, variant, model_version, feature_schema_version, score_type, scores]
+      properties:
+        method: { $ref: "#/components/schemas/Method" }
+        variant:
+          type: [string, "null"]
+          enum: [s_learner, t_learner, null]
+          description: Variant ĐÃ resolve (không bao giờ là "default"); null với random/response
+        model_version: { type: string }
+        feature_schema_version: { type: string }
+        score_type: { $ref: "#/components/schemas/ScoreType" }
+        scores:
+          type: array
+          items: { $ref: "#/components/schemas/PredictScore" }
+
+    # ---------------------------------------------------------------- M4 (dùng chung với Backend)
+    DeltaWithCI:
+      type: object
+      required: [value, ci95_lower, ci95_upper]
+      properties:
+        value: { type: number }
+        ci95_lower: { type: number }
+        ci95_upper: { type: number }
+
+    EvaluationRow:
+      type: object
+      required:
+        - method
+        - variant
+        - target_k_pct
+        - k
+        - k_pct
+        - selected_count
+        - incremental_conversions_at_k
+        - ci95_lower
+        - ci95_upper
+        - delta_vs_random
+        - delta_vs_response
+      properties:
+        method: { $ref: "#/components/schemas/Method" }
+        variant: { type: [string, "null"], enum: [s_learner, t_learner, null] }
+        target_k_pct: { type: number, description: Mức trong k_grid_pct }
+        k: { type: integer, minimum: 1, description: "max(1, ceil(n_evaluated*target_k_pct/100))" }
+        k_pct: { type: number, description: "100*k/n_evaluated (tỷ lệ thực tế)" }
+        selected_count: { type: integer, minimum: 0, description: "<= k; Uplift có thể < k" }
+        incremental_conversions_at_k: { type: number }
+        ci95_lower: { type: number }
+        ci95_upper: { type: number }
+        delta_vs_random:
+          description: null ở dòng random
+          oneOf: [{ $ref: "#/components/schemas/DeltaWithCI" }, { type: "null" }]
+        delta_vs_response:
+          description: null ở dòng random và response
+          oneOf: [{ $ref: "#/components/schemas/DeltaWithCI" }, { type: "null" }]
+
+    AuucEntry:
+      type: object
+      required: [method, variant, value, definition]
+      properties:
+        method: { $ref: "#/components/schemas/Method" }
+        variant: { type: [string, "null"], enum: [s_learner, t_learner, null] }
+        value: { type: number }
+        definition: { type: string }
+
+    QiniCurve:
+      type: object
+      required: [method, variant, x_pct, y, y_unit, definition]
+      properties:
+        method: { $ref: "#/components/schemas/Method" }
+        variant: { type: [string, "null"], enum: [s_learner, t_learner, null] }
+        x_pct: { type: array, items: { type: number }, description: Tăng dần, cùng độ dài với y }
+        y: { type: array, items: { type: number } }
+        y_unit: { type: string }
+        definition: { type: string }
+
+    StabilityEntry:
+      type: object
+      required: [method, variant, k_pct, n_runs, positive_delta_vs_random_runs, positive_delta_vs_response_runs]
+      properties:
+        method: { $ref: "#/components/schemas/Method" }
+        variant: { type: [string, "null"], enum: [s_learner, t_learner, null] }
+        k_pct: { type: number }
+        n_runs: { type: integer }
+        positive_delta_vs_random_runs: { type: [integer, "null"] }
+        positive_delta_vs_response_runs: { type: [integer, "null"] }
+        notes: { type: [string, "null"] }
+
+    RuntimeEntry:
+      type: object
+      required: [method, variant]
+      properties:
+        method: { $ref: "#/components/schemas/Method" }
+        variant: { type: [string, "null"], enum: [s_learner, t_learner, null] }
+        train_seconds: { type: [number, "null"] }
+        score_ms_per_1k_rows: { type: [number, "null"] }
+        peak_ram_mb: { type: [number, "null"] }
+        environment: { type: [string, "null"] }
+        notes: { type: [string, "null"] }
+
+    CalibrationBin:
+      type: object
+      required: [bin, n_treated, n_control, predicted_uplift_mean, observed_uplift, ci95_lower, ci95_upper]
+      properties:
+        bin: { type: integer, minimum: 1, description: "1 = nhóm score dự đoán CAO nhất" }
+        n_treated: { type: integer }
+        n_control: { type: integer }
+        predicted_uplift_mean: { type: number, description: Trung bình score uplift dự đoán trong bin }
+        observed_uplift:
+          type: number
+          description: "Tỷ lệ chuyển đổi treatment − control quan sát được trong bin (trên test)"
+        ci95_lower: { type: number }
+        ci95_upper: { type: number }
+
+    UpliftCalibration:
+      type: object
+      required: [method, variant, n_bins, bins]
+      properties:
+        method: { type: string, enum: [uplift] }
+        variant: { type: string, enum: [s_learner, t_learner] }
+        n_bins: { type: integer }
+        bins: { type: array, items: { $ref: "#/components/schemas/CalibrationBin" } }
+
+    QualityCheck:
+      type: object
+      required: [id, label, passed, value, threshold, notes]
+      properties:
+        id:
+          type: string
+          description: Mã cố định trong TONG_HOP_DE_TAI.md, việc của Người 1 (Q1..Q7)
+        label: { type: string }
+        passed: { type: [boolean, "null"], description: null = chưa đánh giá được }
+        value: { type: [number, string, "null"] }
+        threshold: { type: [string, "null"] }
+        notes: { type: [string, "null"] }
+
+    Diagnostics:
+      type: object
+      required: [randomization_check, ate, response_model_auc, uplift_calibration, quality_checks]
+      properties:
+        randomization_check:
+          type: object
+          required: [n_treated, n_control, treatment_rate, max_abs_smd, n_features_smd_gt_0_1, passed]
+          properties:
+            n_treated: { type: integer }
+            n_control: { type: integer }
+            treatment_rate: { type: number }
+            max_abs_smd: { type: number, description: "max |standardized mean difference| giữa T và C trên mọi feature" }
+            n_features_smd_gt_0_1: { type: integer }
+            passed: { type: boolean, description: "max_abs_smd < 0.1" }
+        ate:
+          type: object
+          description: Hiệu ứng trung bình quan sát trên split đánh giá (tỷ lệ chuyển đổi T − C)
+          required: [value, ci95_lower, ci95_upper]
+          properties:
+            value: { type: number }
+            ci95_lower: { type: number }
+            ci95_upper: { type: number }
+        response_model_auc:
+          type: [number, "null"]
+          description: ROC-AUC của Response model dự đoán conversion trên nhóm treatment của split (chỉ là chất lượng phân loại, KHÔNG phải chất lượng uplift)
+        uplift_calibration:
+          type: array
+          items: { $ref: "#/components/schemas/UpliftCalibration" }
+        quality_checks:
+          type: array
+          items: { $ref: "#/components/schemas/QualityCheck" }
+
+    EvaluationReport:
+      type: object
+      required:
+        - evaluation_status
+        - mock
+        - generated_at
+        - model_version
+        - dataset
+        - treatment
+        - outcome
+        - evaluation_split
+        - model_frozen_before_test
+        - test_evaluated
+        - n_evaluated
+        - n_test
+        - k_grid_pct
+        - k_primary_pct
+        - estimator
+        - ci_method
+        - propensity
+        - results
+        - auuc
+        - qini_curves
+        - conclusion
+        - error_message
+      properties:
+        evaluation_status: { type: string, enum: [pending, completed, failed] }
+        mock:
+          type: boolean
+          description: true => FE phải gắn nhãn "MOCK — KHÔNG PHẢI KẾT QUẢ THẬT"
+        generated_at: { type: [string, "null"], format: date-time }
+        model_version: { type: [string, "null"] }
+        dataset: { $ref: "#/components/schemas/DatasetInfo" }
+        treatment:
+          oneOf: [{ $ref: "#/components/schemas/TreatmentInfo" }, { type: "null" }]
+        outcome: { type: [string, "null"] }
+        evaluation_split: { type: [string, "null"], enum: [validation, test, null] }
+        model_frozen_before_test: { type: boolean }
+        test_evaluated: { type: boolean }
+        n_evaluated: { type: [integer, "null"] }
+        n_test: { type: [integer, "null"] }
+        k_grid_pct: { type: array, items: { type: number } }
+        k_primary_pct: { type: [number, "null"] }
+        estimator:
+          type: object
+          required: [name, description]
+          properties:
+            name: { type: [string, "null"], examples: [ipw] }
+            description: { type: [string, "null"] }
+        ci_method:
+          type: object
+          required: [name, n_bootstrap, unit]
+          properties:
+            name: { type: [string, "null"], examples: [paired_bootstrap] }
+            n_bootstrap: { type: [integer, "null"] }
+            unit: { type: [string, "null"], description: Đơn vị ngẫu nhiên hóa được resample }
+        propensity:
+          type: object
+          required: [type, value, verified, source, notes]
+          properties:
+            type: { type: string, enum: [unknown, constant, per_customer] }
+            value: { type: [number, "null"] }
+            verified: { type: boolean }
+            source: { type: [string, "null"] }
+            notes: { type: [string, "null"] }
+        results: { type: array, items: { $ref: "#/components/schemas/EvaluationRow" } }
+        auuc: { type: array, items: { $ref: "#/components/schemas/AuucEntry" } }
+        qini_curves: { type: array, items: { $ref: "#/components/schemas/QiniCurve" } }
+        stability: { type: array, items: { $ref: "#/components/schemas/StabilityEntry" } }
+        runtime: { type: array, items: { $ref: "#/components/schemas/RuntimeEntry" } }
+        diagnostics:
+          description: |
+            (v1.1, tùy chọn nhưng BẮT BUỘC khi completed với mock=false theo TONG_HOP_DE_TAI.md)
+            Bằng chứng chất lượng để trình bày: dữ liệu có hợp lệ không, mô hình có học được không.
+          oneOf: [{ $ref: "#/components/schemas/Diagnostics" }, { type: "null" }]
+        conclusion:
+          type: object
+          required: [level, supports_uplift_over_baselines, text, limitations]
+          properties:
+            level: { type: string, enum: [none, insufficient, no_improvement, evidence] }
+            supports_uplift_over_baselines: { type: [boolean, "null"] }
+            text: { type: string }
+            limitations: { type: array, items: { type: string } }
+        error_message: { type: [string, "null"] }

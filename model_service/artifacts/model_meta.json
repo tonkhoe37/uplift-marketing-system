@@ -1,0 +1,77 @@
+{
+  "model_version": "criteo-s-lr-20261125",
+  "feature_schema_version": "criteo-v1",
+  "features": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11"
+  ],
+  "dataset": {
+    "name": "CRITEO-UPLIFT-v2.1",
+    "version": "2.1",
+    "source_url": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+    "mock": false
+  },
+  "treatment": {
+    "treatment_id": "T1",
+    "treatment_code": "1",
+    "control_code": "0",
+    "label": "Được nhắm quảng cáo (treatment=1) so với không (treatment=0)",
+    "verified": true
+  },
+  "treatment_source": "Tài liệu Criteo: treatment 1 = treated, 0 = control",
+  "outcome": "conversion",
+  "default_variant": "s_learner",
+  "propensity": 0.8500004250002124,
+  "propensity_notes": "e trên train = 0.8500; trên test = 0.8500",
+  "chosen": {
+    "response": {
+      "policy": "response",
+      "variant": null,
+      "base": "hgb",
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 63,
+        "max_iter": 300
+      },
+      "train_seconds": 8.78,
+      "val_metric": 0.9548423257284875,
+      "val_incremental_at_20": 2408.2203566277576
+    },
+    "s_learner": {
+      "policy": "uplift",
+      "variant": "s_learner",
+      "base": "lr",
+      "params": {
+        "C": 1.0
+      },
+      "train_seconds": 6.72,
+      "val_metric": 2474.4962110761053,
+      "val_incremental_at_20": 2474.4962110761053
+    },
+    "t_learner": {
+      "policy": "uplift",
+      "variant": "t_learner",
+      "base": "lr",
+      "params": {
+        "C": 0.1
+      },
+      "train_seconds": 3.56,
+      "val_metric": 2445.4756621845095,
+      "val_incremental_at_20": 2445.4756621845095
+    }
+  },
+  "max_batch_size": 1000,
+  "config": "config.yaml",
+  "config_sha256": "bb321f837e0da6cc4614f515d5408671f87a210a1110b306f7905f72ed9ad948",
+  "created_at": "2026-11-25T10:51:01Z"
+}
