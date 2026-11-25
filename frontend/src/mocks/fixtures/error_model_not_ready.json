@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "MODEL_NOT_READY",
+    "message": "Model is not ready",
+    "details": {}
+  }
+}

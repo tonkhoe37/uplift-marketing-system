@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "INVALID_FEATURE_SCHEMA",
+    "message": "Missing required feature: f1",
+    "details": {
+      "customer_id": "C001",
+      "field": "f1"
+    }
+  }
+}
