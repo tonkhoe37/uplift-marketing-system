@@ -1,0 +1,207 @@
+meta {
+  name: B03 - Create Candidate Batch
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/candidate-batches
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Bruno Smoke Batch",
+    "expected_feature_schema_version": "{{feature_schema_version}}",
+    "customers": [
+      {
+        "customer_id": "C001",
+        "eligible": true,
+        "features": {
+          "f0": -0.705,
+          "f1": -1.397,
+          "f2": 0.604,
+          "f3": null,
+          "f4": 0.144,
+          "f5": -0.537,
+          "f6": -1.768,
+          "f7": 0.030,
+          "f8": -1.850,
+          "f9": -0.265,
+          "f10": -1.721,
+          "f11": -1.637
+        }
+      },
+      {
+        "customer_id": "C002",
+        "eligible": true,
+        "features": {
+          "f0": -0.302,
+          "f1": 1.307,
+          "f2": -1.505,
+          "f3": null,
+          "f4": 0.510,
+          "f5": 1.791,
+          "f6": 0.308,
+          "f7": -0.413,
+          "f8": 1.905,
+          "f9": -1.814,
+          "f10": 1.434,
+          "f11": -0.842
+        }
+      },
+      {
+        "customer_id": "C003",
+        "eligible": false,
+        "features": {
+          "f0": -1.423,
+          "f1": -1.529,
+          "f2": -0.766,
+          "f3": null,
+          "f4": -1.277,
+          "f5": 0.326,
+          "f6": 0.556,
+          "f7": -0.510,
+          "f8": 0.191,
+          "f9": -1.749,
+          "f10": -1.762,
+          "f11": -1.176
+        }
+      },
+      {
+        "customer_id": "C004",
+        "eligible": true,
+        "features": {
+          "f0": 0.722,
+          "f1": -0.290,
+          "f2": -0.743,
+          "f3": null,
+          "f4": -0.187,
+          "f5": -0.801,
+          "f6": 1.178,
+          "f7": 0.796,
+          "f8": -1.024,
+          "f9": 0.298,
+          "f10": 0.101,
+          "f11": 1.501
+        }
+      },
+      {
+        "customer_id": "C005",
+        "eligible": true,
+        "features": {
+          "f0": 0.918,
+          "f1": -0.848,
+          "f2": 1.921,
+          "f3": null,
+          "f4": -0.328,
+          "f5": 1.029,
+          "f6": -1.392,
+          "f7": -0.044,
+          "f8": -1.843,
+          "f9": 0.673,
+          "f10": 1.058,
+          "f11": 0.292
+        }
+      },
+      {
+        "customer_id": "C006",
+        "eligible": true,
+        "features": {
+          "f0": 1.502,
+          "f1": -0.745,
+          "f2": 0.781,
+          "f3": null,
+          "f4": 0.320,
+          "f5": -0.175,
+          "f6": 1.360,
+          "f7": 1.779,
+          "f8": -0.104,
+          "f9": 0.657,
+          "f10": -1.757,
+          "f11": 0.806
+        }
+      },
+      {
+        "customer_id": "C007",
+        "eligible": true,
+        "features": {
+          "f0": 0.589,
+          "f1": 1.972,
+          "f2": 1.288,
+          "f3": null,
+          "f4": -0.457,
+          "f5": 0.675,
+          "f6": -1.910,
+          "f7": -0.153,
+          "f8": -1.328,
+          "f9": -1.532,
+          "f10": -1.764,
+          "f11": 1.073
+        }
+      },
+      {
+        "customer_id": "C008",
+        "eligible": true,
+        "features": {
+          "f0": -1.483,
+          "f1": -1.010,
+          "f2": -0.436,
+          "f3": null,
+          "f4": -1.678,
+          "f5": -0.203,
+          "f6": 0.198,
+          "f7": 1.534,
+          "f8": 1.277,
+          "f9": 1.456,
+          "f10": -0.886,
+          "f11": -0.339
+        }
+      }
+    ]
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("feature_schema_version")) {
+    bru.setVar("feature_schema_version", "MOCK-fs-1");
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    const data = res.getBody();
+    if (data && data.batch_id) {
+      bru.setVar("batch_id", data.batch_id);
+      try { bru.setEnvVar("batch_id", data.batch_id); } catch(e) {}
+    }
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.batch_id: isDefined
+  res.body.total_customers: eq 8
+  res.body.eligible_customers: eq 7
+}
+
+tests {
+  test("status code is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("candidate batch created with 8 customers and 7 eligible", function() {
+    const data = res.getBody();
+    expect(data.batch_id).to.be.a("string");
+    expect(data.batch_id.startsWith("bat_")).to.be.true;
+    expect(data.total_customers).to.equal(8);
+    expect(data.eligible_customers).to.equal(7);
+    expect(data.feature_schema_version).to.be.a("string");
+    expect(data.created_at).to.be.a("string");
+  });
+}

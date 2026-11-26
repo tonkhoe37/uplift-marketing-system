@@ -1,0 +1,58 @@
+meta {
+  name: Error - Duplicate Customer ID
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/api/v1/candidate-batches
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Invalid Duplicate Batch",
+    "customers": [
+      {
+        "customer_id": "DUP001",
+        "eligible": true,
+        "features": {
+          "f0": 0.1, "f1": 0.2, "f2": 0.3, "f3": 0.4, "f4": 0.5,
+          "f5": 0.6, "f6": 0.7, "f7": 0.8, "f8": 0.9, "f9": 1.0
+        }
+      },
+      {
+        "customer_id": "DUP001",
+        "eligible": true,
+        "features": {
+          "f0": 0.1, "f1": 0.2, "f2": 0.3, "f3": 0.4, "f4": 0.5,
+          "f5": 0.6, "f6": 0.7, "f7": 0.8, "f8": 0.9, "f9": 1.0
+        }
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body.error.code: eq DUPLICATE_CUSTOMER_ID
+}
+
+tests {
+  test("status code is 422", function() {
+    expect(res.getStatus()).to.equal(422);
+  });
+
+  test("returns standard error envelope with DUPLICATE_CUSTOMER_ID", function() {
+    const data = res.getBody();
+    expect(data).to.have.property("error");
+    expect(data.error.code).to.equal("DUPLICATE_CUSTOMER_ID");
+    expect(data.error.message).to.be.a("string");
+    expect(data.error.details.customer_id).to.equal("DUP001");
+  });
+}

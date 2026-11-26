@@ -133,30 +133,30 @@ specification update if required for cross-component documentation.
 ## 6. Deployment and Integration
 
 From the repository root, configure ignored `.env` files as described in the
-backend README, then build/start the independent stack:
+backend README, then build/start the integrated stack:
 
 ```powershell
 docker compose up -d --build --wait
 ```
 
-The backend listens on 8080; PostgreSQL on 5432; the mock on 8001. Development
-ports are bound to localhost. Database credentials must not be committed. Use
-URL-safe development passwords, or URL-encode credentials in `DATABASE_URL`.
-Stop services without deleting the volume using `docker compose stop`.
+The backend listens on 8080; PostgreSQL on 5432; the Model Service on 8001.
+Development ports are bound to localhost. Database credentials must not be committed.
+Use URL-safe development passwords, or URL-encode credentials in `DATABASE_URL`.
+Stop services without deleting the volume using `docker compose down`.
 
-### Real Model Handoff
+### Real Model Integration
 
-The real model is a separate service, not an artifact loaded by the backend.
-The Model owner supplies a running contract-compatible service and trained
-artifacts in their own deployment. Change `MODEL_BASE_URL` to its reachable URL
-and recreate/restart the backend; no backend scoring code changes are required.
-A host-run Model Service can be reached from Docker Desktop through
-`http://host.docker.internal:8001` when configured to accept that connection.
+The Model Service is built via `backend/Dockerfile.model-integration` using the
+repository root context, preserving the unchanged `model_service` application,
+modules, and contracts while installing dependencies matching the trained artifact
+requirements (scikit-learn 1.7.2, joblib 1.5.2, numpy 2.3.4, pandas 2.3.3, scipy 1.16.2).
+Trained artifacts are mounted read-only from `./model_service/artifacts` to `/app/artifacts:ro`.
+The service exposes `/health`, `/v1/info`, `/v1/predict`, and `/v1/evaluation`.
 
-Validate `/health`, `/v1/info`, `/v1/predict`, and `/v1/evaluation`, followed by
-backend batches of 100, 1,000, and 5,000 customers. Verify schema versions,
-probabilities, resolved variants, output order, error handling, and latency with
-the real service. An illustrative mock cannot prove trained-model correctness.
+Within Docker Compose, `MODEL_BASE_URL` is configured to `http://model:8001`.
+A separate mock service under `mock-model` remains available for lightweight offline
+testing. Switching between real and mock models requires only changing `MODEL_BASE_URL`
+or the Compose service definition, without any backend code modifications.
 
 ### Frontend Handoff
 

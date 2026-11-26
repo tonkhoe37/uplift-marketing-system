@@ -1,0 +1,34 @@
+meta {
+  name: B10 - List Allocations
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/v1/allocations
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.items: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns items list wrapper containing allocation summaries", function() {
+    const data = res.getBody();
+    expect(data).to.have.property("items");
+    expect(data.items).to.be.an("array");
+    expect(data.items.length).to.be.greaterThan(0);
+    const allocationId = bru.getVar("allocation_id");
+    if (allocationId) {
+      const found = data.items.some(item => item.allocation_id === allocationId);
+      expect(found).to.be.true;
+    }
+  });
+}

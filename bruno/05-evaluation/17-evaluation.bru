@@ -1,0 +1,33 @@
+meta {
+  name: B14 - Evaluation Report
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/api/v1/evaluation
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.evaluation_status: isDefined
+  res.body.results: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns pass-through evaluation report from Model Service", function() {
+    const data = res.getBody();
+    expect(data.evaluation_status).to.be.a("string");
+    expect(data.results).to.be.an("array");
+    expect(data).to.have.property("auuc");
+    expect(data).to.have.property("qini_curves");
+    expect(data).to.have.property("quality_checks");
+    expect(data).to.have.property("diagnostics");
+  });
+}

@@ -1,0 +1,31 @@
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    MODEL_ARTIFACT_DIR=/app/artifacts \
+    EVALUATION_REPORT_PATH=/app/artifacts/evaluation_report.json
+
+# Dependencies based on model_service/requirements.txt,
+# preserving model-loading package versions from requirements.lock compatible with artifacts
+RUN pip install --no-cache-dir \
+    "numpy==2.3.4" \
+    "scipy==1.16.2" \
+    "scikit-learn==1.7.2" \
+    "joblib==1.5.2" \
+    "pandas==2.3.3" \
+    "pyarrow==21.0.0" \
+    "pyyaml==6.0.3" \
+    "matplotlib==3.10.8" \
+    "fastapi==0.118.3" \
+    "uvicorn[standard]==0.37.0" \
+    "jsonschema==4.25.1" \
+    "referencing==0.36.2" \
+    "httpx==0.28.1"
+
+COPY model_service/uplift ./uplift
+COPY model_service/app ./app
+COPY model_service/contracts ./contracts
+COPY model_service/config.yaml model_service/config.synthetic.yaml ./
+
+EXPOSE 8001
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]

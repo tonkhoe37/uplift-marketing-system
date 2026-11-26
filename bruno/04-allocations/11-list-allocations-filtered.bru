@@ -1,0 +1,43 @@
+meta {
+  name: B10 - List Allocations Filtered
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/v1/allocations?campaign_id={{campaign_id}}&batch_id={{batch_id}}
+  body: none
+  auth: none
+}
+
+params:query {
+  campaign_id: {{campaign_id}}
+  batch_id: {{batch_id}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.items: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("all returned allocations match filtered campaign_id and batch_id", function() {
+    const data = res.getBody();
+    expect(data).to.have.property("items");
+    expect(data.items).to.be.an("array");
+    const campaignId = bru.getVar("campaign_id");
+    const batchId = bru.getVar("batch_id");
+    for (const item of data.items) {
+      if (campaignId) {
+        expect(item.campaign_id).to.equal(campaignId);
+      }
+      if (batchId) {
+        expect(item.batch_id).to.equal(batchId);
+      }
+    }
+  });
+}

@@ -1,0 +1,52 @@
+meta {
+  name: Error - Invalid Variant for Method
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/api/v1/allocations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "campaign_id": "{{campaign_id}}",
+    "batch_id": "{{batch_id}}",
+    "method": "random",
+    "variant": "s_learner",
+    "seed": 42
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("campaign_id")) {
+    bru.setVar("campaign_id", "cmp_placeholder");
+  }
+  if (!bru.getVar("batch_id")) {
+    bru.setVar("batch_id", "bat_placeholder");
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_VARIANT
+}
+
+tests {
+  test("status code is 400", function() {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("returns standard error envelope with INVALID_VARIANT", function() {
+    const data = res.getBody();
+    expect(data).to.have.property("error");
+    expect(data.error.code).to.equal("INVALID_VARIANT");
+    expect(data.error.message).to.be.a("string");
+  });
+}

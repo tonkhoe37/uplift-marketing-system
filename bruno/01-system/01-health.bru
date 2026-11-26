@@ -1,0 +1,33 @@
+meta {
+  name: B01 - System Health
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq ok
+  res.body.database: eq ok
+  res.body.model_service.reachable: eq true
+  res.body.model_service.ready: eq true
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("health indicators report ok and reachable", function() {
+    const data = res.getBody();
+    expect(data.status).to.equal("ok");
+    expect(data.database).to.equal("ok");
+    expect(data.model_service.reachable).to.equal(true);
+    expect(data.model_service.ready).to.equal(true);
+  });
+}

@@ -1,0 +1,108 @@
+meta {
+  name: M03 - Predict (Response)
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{modelBaseUrl}}/v1/predict
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "method": "response",
+    "expected_feature_schema_version": "{{model_feature_schema_version}}",
+    "customers": [
+      {
+        "customer_id": "KH000001",
+        "features": {
+          "f0": 17.97775,
+          "f1": 10.059654,
+          "f2": 8.886019,
+          "f3": 2.039645,
+          "f4": 10.280525,
+          "f5": 4.1154532,
+          "f6": -5.9876666,
+          "f7": 4.8338146,
+          "f8": 3.9107919,
+          "f9": 13.190056,
+          "f10": 5.300375,
+          "f11": -0.16867922
+        }
+      },
+      {
+        "customer_id": "KH000002",
+        "features": {
+          "f0": 23.33614,
+          "f1": 10.059654,
+          "f2": 8.214383,
+          "f3": 4.6798816,
+          "f4": 10.280525,
+          "f5": 4.1154532,
+          "f6": -4.5954595,
+          "f7": 4.8338146,
+          "f8": 3.971858,
+          "f9": 13.190056,
+          "f10": 5.300375,
+          "f11": -0.16867922
+        }
+      },
+      {
+        "customer_id": "KH000003",
+        "features": {
+          "f0": 16.796415,
+          "f1": 10.059654,
+          "f2": 8.214383,
+          "f3": 3.3597631,
+          "f4": 10.280525,
+          "f5": 4.1154532,
+          "f6": -2.4111147,
+          "f7": 4.8338146,
+          "f8": 3.971858,
+          "f9": 13.190056,
+          "f10": 5.300375,
+          "f11": -0.16867922
+        }
+      }
+    ]
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("model_feature_schema_version")) {
+    bru.setVar("model_feature_schema_version", "criteo-v1");
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.method: eq response
+  res.body.variant: eq null
+  res.body.score_type: eq conversion_probability
+  res.body.scores: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns conversion probability scores with null probabilities", function() {
+    const data = res.getBody();
+    expect(data.method).to.equal("response");
+    expect(data.variant).to.be.null;
+    expect(data.score_type).to.equal("conversion_probability");
+    expect(data.scores).to.be.an("array");
+    expect(data.scores.length).to.equal(3);
+    expect(data.scores[0].customer_id).to.equal("KH000001");
+    expect(data.scores[0].score).to.be.a("number");
+    expect(data.scores[0].p_treated).to.be.null;
+    expect(data.scores[0].p_control).to.be.null;
+  });
+}

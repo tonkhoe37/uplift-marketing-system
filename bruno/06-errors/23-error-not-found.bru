@@ -1,0 +1,29 @@
+meta {
+  name: Error - Non-existent Batch 404
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{baseUrl}}/api/v1/candidate-batches/bat_nonexistent_9999
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.error.code: eq NOT_FOUND
+}
+
+tests {
+  test("status code is 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+
+  test("returns standard error envelope with NOT_FOUND", function() {
+    const data = res.getBody();
+    expect(data).to.have.property("error");
+    expect(data.error.code).to.equal("NOT_FOUND");
+    expect(data.error.message).to.be.a("string");
+  });
+}

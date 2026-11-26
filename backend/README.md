@@ -36,11 +36,12 @@ $env:MODEL_BASE_URL = "http://localhost:8001"
 `MODEL_BASE_URL` is reserved for future integration. Never commit real credentials
 or `.env` files.
 
-## PostgreSQL With Docker
+## Docker Compose Integration
 
-The root `docker-compose.yml` runs PostgreSQL 16, backend, and an explicitly MOCK
-Model Service. The production frontend/Model implementations belong to the other
-team members and are not supplied here. On a fresh
+The root `docker-compose.yml` runs PostgreSQL 16, backend, and the Model Service
+integrated via `backend/Dockerfile.model-integration`. The Model Service mounts
+`./model_service/artifacts:/app/artifacts:ro` and serves the trained Criteo models
+and evaluation report on port 8001. On a fresh
 checkout, copy the root `.env.example` to `.env` and set a strong
 `POSTGRES_PASSWORD`. Copy `backend/.env.example` to `backend/.env`, replacing the
 password placeholder in `DATABASE_URL` with the same password, URL-encoded.
@@ -51,13 +52,14 @@ host-run backend. Both files are ignored by Git.
 Run from the repository root:
 
 ```powershell
-docker compose up -d --wait postgres
+docker compose up -d --build
 docker compose ps
 ```
 
 PostgreSQL is bound only to `127.0.0.1:5432`; database/user default to `uplift`.
+The Model Service is bound to `127.0.0.1:8001`. The backend is bound to `127.0.0.1:8080`.
 Data is stored in a Docker named volume. Stop without deleting data using
-`docker compose stop postgres`. Do not run `docker compose down -v` unless the
+`docker compose down` (or `docker compose stop`). Do not run `docker compose down -v` unless the
 owner explicitly authorizes deleting the database. Changing environment passwords
 after initialization does not change existing PostgreSQL role passwords.
 

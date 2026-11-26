@@ -1,0 +1,31 @@
+meta {
+  name: B12 - Approve Allocation (Idempotent)
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/api/v1/allocations/{{allocation_id}}/approve
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq approved
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("repeated approval is idempotent and does not modify approved_at", function() {
+    const data = res.getBody();
+    expect(data.status).to.equal("approved");
+    const initialApprovedAt = bru.getVar("initial_approved_at");
+    if (initialApprovedAt) {
+      expect(data.approved_at).to.equal(initialApprovedAt);
+    }
+  });
+}
