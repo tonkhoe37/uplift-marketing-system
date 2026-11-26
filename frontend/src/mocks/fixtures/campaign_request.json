@@ -1,0 +1,9 @@
+{
+  "name": "Coupon tháng 12",
+  "description": "Kịch bản demo",
+  "treatment_id": "T_MOCK",
+  "budget": {
+    "k": null,
+    "k_pct": 20
+  }
+}

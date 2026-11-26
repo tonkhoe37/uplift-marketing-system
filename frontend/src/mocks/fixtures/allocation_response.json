@@ -1,0 +1,128 @@
+{
+  "allocation_id": "alc_727afd48420c",
+  "campaign_id": "cmp_90449357c1b7",
+  "batch_id": "bat_03cf6fa9bf65",
+  "status": "draft",
+  "created_at": "2026-11-20T14:05:42.017Z",
+  "approved_at": null,
+  "method": "uplift",
+  "variant": "t_learner",
+  "seed": 42,
+  "model_version": "mock-2026.11.20",
+  "feature_schema_version": "MOCK-fs-1",
+  "score_type": "uplift_probability_delta",
+  "mock_model": true,
+  "budget": {
+    "k": 3,
+    "k_pct": null
+  },
+  "k_effective": 3,
+  "total_customers": 8,
+  "eligible_customers": 7,
+  "selected_count": 3,
+  "stats": {
+    "average_selected_score": 0.0733238857882641,
+    "min_selected_score": 0.012561548044513815,
+    "max_selected_score": 0.15768804725929886,
+    "positive_score_count": 3
+  },
+  "selected_customers": [
+    {
+      "customer_id": "C002",
+      "rank": 1,
+      "score": 0.15768804725929886
+    },
+    {
+      "customer_id": "C007",
+      "rank": 2,
+      "score": 0.04972206206097962
+    },
+    {
+      "customer_id": "C004",
+      "rank": 3,
+      "score": 0.012561548044513815
+    }
+  ],
+  "all_customers": [
+    {
+      "customer_id": "C001",
+      "eligible": true,
+      "score": -0.14602348906178,
+      "p_treated": 0.14229147808982232,
+      "p_control": 0.2883149671516023,
+      "rank": null,
+      "selected": false,
+      "reason": "score_not_positive"
+    },
+    {
+      "customer_id": "C002",
+      "eligible": true,
+      "score": 0.15768804725929886,
+      "p_treated": 0.28847520302484847,
+      "p_control": 0.1307871557655496,
+      "rank": 1,
+      "selected": true,
+      "reason": "selected"
+    },
+    {
+      "customer_id": "C003",
+      "eligible": false,
+      "score": null,
+      "p_treated": null,
+      "p_control": null,
+      "rank": null,
+      "selected": false,
+      "reason": "not_eligible"
+    },
+    {
+      "customer_id": "C004",
+      "eligible": true,
+      "score": 0.012561548044513815,
+      "p_treated": 0.19202559546730488,
+      "p_control": 0.17946404742279107,
+      "rank": 3,
+      "selected": true,
+      "reason": "selected"
+    },
+    {
+      "customer_id": "C005",
+      "eligible": true,
+      "score": -0.050270235175636835,
+      "p_treated": 0.4652535664991288,
+      "p_control": 0.5155238016747656,
+      "rank": null,
+      "selected": false,
+      "reason": "score_not_positive"
+    },
+    {
+      "customer_id": "C006",
+      "eligible": true,
+      "score": -0.07417976539702797,
+      "p_treated": 0.2694810065644381,
+      "p_control": 0.34366077196146605,
+      "rank": null,
+      "selected": false,
+      "reason": "score_not_positive"
+    },
+    {
+      "customer_id": "C007",
+      "eligible": true,
+      "score": 0.04972206206097962,
+      "p_treated": 0.17954845632928434,
+      "p_control": 0.12982639426830472,
+      "rank": 2,
+      "selected": true,
+      "reason": "selected"
+    },
+    {
+      "customer_id": "C008",
+      "eligible": true,
+      "score": -0.07448583746274884,
+      "p_treated": 0.16290021744289582,
+      "p_control": 0.23738605490564466,
+      "rank": null,
+      "selected": false,
+      "reason": "score_not_positive"
+    }
+  ]
+}

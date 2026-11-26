@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "INVALID_BUDGET",
+    "message": "budget.k must be an integer in [1, 5000]",
+    "details": {
+      "field": "budget.k"
+    }
+  }
+}

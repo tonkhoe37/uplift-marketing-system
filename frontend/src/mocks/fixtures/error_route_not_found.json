@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "ROUTE_NOT_FOUND",
+    "message": "No route for /api/v1/nope",
+    "details": {}
+  }
+}
