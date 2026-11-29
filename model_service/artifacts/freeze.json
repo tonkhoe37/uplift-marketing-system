@@ -1,23 +1,25 @@
 {
-  "frozen_at": "2026-11-25T10:52:44Z",
-  "protocol_sha256": "c7e034df65fdc01fc3c436d5338b89eb84dfc934b8753f3e3c6eb597121d1f6b",
+  "frozen_at": "2026-11-29T10:41:35Z",
+  "protocol_sha256": "4faf49a8d792cf56b769a59a75003ea4792d6509684c2ba1d9b151a676546552",
   "config": "config.yaml",
-  "config_sha256": "bb321f837e0da6cc4614f515d5408671f87a210a1110b306f7905f72ed9ad948",
-  "model_version": "criteo-s-lr-20261125",
+  "config_sha256": "0321ce8bf5840584f60b44b96e46996526ca8581d2e64a0dca23485f1d1b42ae",
+  "model_version": "x5-s-hgb-20261129",
   "default_variant": "s_learner",
   "chosen": {
     "response": {
       "base": "hgb",
       "params": {
         "learning_rate": 0.05,
-        "max_leaf_nodes": 63,
+        "max_leaf_nodes": 31,
         "max_iter": 300
       }
     },
     "s_learner": {
-      "base": "lr",
+      "base": "hgb",
       "params": {
-        "C": 1.0
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "max_iter": 300
       }
     },
     "t_learner": {

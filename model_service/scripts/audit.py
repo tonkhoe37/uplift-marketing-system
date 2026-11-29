@@ -31,7 +31,7 @@ def main(argv=None):
         raise SystemExit(f"Thiếu cột bắt buộc trong dữ liệu: {missing_cols}. Kiểm tra lại config.")
 
     df = load_raw(cfg, [c for c in all_cols if c in cfg.features or c in
-                        {cfg.treatment_col, cfg.outcome_col, cfg.secondary_outcome_col, "exposure"}])
+                        {cfg.treatment_col, cfg.outcome_col, cfg.secondary_outcome_col}])
     n = len(df)
     t_col, y_col, y2_col = cfg.treatment_col, cfg.outcome_col, cfg.secondary_outcome_col
     tv = cfg["treatment"]["treatment_value"]
@@ -73,10 +73,6 @@ def main(argv=None):
     if y2_col and y2_col in df.columns:
         a2 = M.diff_in_means_ci(T, df[y2_col].to_numpy().astype(np.int8))
         lines.append(f"- ATE ({y2_col}) = {a2[0]:.6f} (CI95 [{a2[1]:.6f}, {a2[2]:.6f}])")
-    if "exposure" in df.columns:
-        lines.append(f"- `exposure` (đã thực sự thấy quảng cáo) trong nhóm treatment: "
-                     f"{pct(df['exposure'].to_numpy()[T == 1].mean())}. Cột này **không** được gán ngẫu nhiên, "
-                     "nên không dùng làm treatment.")
     lines.append("")
 
     # thiếu dữ liệu và cân bằng
@@ -95,7 +91,7 @@ def main(argv=None):
     # rò rỉ: tương quan feature - outcome
     corr = [abs(np.corrcoef(np.nan_to_num(X[:, j]), Y)[0, 1]) if X[:, j].std() > 0 else 0 for j in range(X.shape[1])]
     lines += ["## 6. Kiểm tra rò rỉ dữ liệu", "",
-              "- Các cột treatment / outcome / exposure không nằm trong danh sách feature.",
+              f"- Các cột {', '.join(cfg['columns']['never_features'])} không nằm trong danh sách feature.",
               f"- |tương quan| lớn nhất giữa một feature và {y_col}: {max(corr):.4f} "
               f"({cfg.features[int(np.argmax(corr))]}). Giá trị gần 1 mới đáng nghi ngờ.", ""]
 

@@ -1,0 +1,34 @@
+meta {
+  name: B04 - List Candidate Batches
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/candidate-batches
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.items: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns items list wrapper containing candidate batches", function() {
+    const data = res.getBody();
+    expect(data).to.have.property("items");
+    expect(data.items).to.be.an("array");
+    expect(data.items.length).to.be.greaterThan(0);
+    const createdBatchId = bru.getVar("batch_id");
+    if (createdBatchId) {
+      const found = data.items.some(item => item.batch_id === createdBatchId);
+      expect(found).to.be.true;
+    }
+  });
+}

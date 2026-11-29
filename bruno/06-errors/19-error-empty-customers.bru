@@ -1,0 +1,40 @@
+meta {
+  name: Error - Empty Customers
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}/api/v1/candidate-batches
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Empty Batch",
+    "customers": []
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body.error.code: eq EMPTY_CUSTOMERS
+}
+
+tests {
+  test("status code is 422", function() {
+    expect(res.getStatus()).to.equal(422);
+  });
+
+  test("returns standard error envelope with EMPTY_CUSTOMERS", function() {
+    const data = res.getBody();
+    expect(data).to.have.property("error");
+    expect(data.error.code).to.equal("EMPTY_CUSTOMERS");
+    expect(data.error.message).to.be.a("string");
+  });
+}

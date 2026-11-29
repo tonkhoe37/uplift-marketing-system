@@ -1,0 +1,129 @@
+meta {
+  name: M03 - Predict (Response)
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{modelBaseUrl}}/v1/predict
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "method": "response",
+    "expected_feature_schema_version": "{{model_feature_schema_version}}",
+    "customers": [
+      {
+        "customer_id": "KH000001",
+        "features": {
+          "age": 39.0,
+          "gender_f": 0.0,
+          "gender_m": 0.0,
+          "days_since_issue": 989.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 126.131,
+          "n_transactions": 8.0,
+          "n_transactions_30d": 2.0,
+          "total_spend": 3840.61,
+          "spend_30d": 750.75,
+          "avg_check": 480.076,
+          "recency_days": 10.259,
+          "tenure_days": 97.132,
+          "n_stores": 8.0,
+          "avg_items_per_txn": 3.375,
+          "regular_points_received": 38.5,
+          "express_points_received": 0.0,
+          "regular_points_spent": 130.0,
+          "express_points_spent": 0.0
+        }
+      },
+      {
+        "customer_id": "KH000002",
+        "features": {
+          "age": 29.0,
+          "gender_f": 0.0,
+          "gender_m": 1.0,
+          "days_since_issue": 651.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 156.936,
+          "n_transactions": 26.0,
+          "n_transactions_30d": 9.0,
+          "total_spend": 10399.15,
+          "spend_30d": 3781.6,
+          "avg_check": 399.967,
+          "recency_days": 7.326,
+          "tenure_days": 113.114,
+          "n_stores": 25.0,
+          "avg_items_per_txn": 4.154,
+          "regular_points_received": 103.8,
+          "express_points_received": 20.0,
+          "regular_points_spent": 823.0,
+          "express_points_spent": 10.0
+        }
+      },
+      {
+        "customer_id": "KH000003",
+        "features": {
+          "age": 56.0,
+          "gender_f": 0.0,
+          "gender_m": 0.0,
+          "days_since_issue": 755.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 36.088,
+          "n_transactions": 3.0,
+          "n_transactions_30d": 0.0,
+          "total_spend": 592.79,
+          "spend_30d": 0.0,
+          "avg_check": 197.597,
+          "recency_days": 81.593,
+          "tenure_days": 106.372,
+          "n_stores": 3.0,
+          "avg_items_per_txn": 5.667,
+          "regular_points_received": 5.9,
+          "express_points_received": 0.0,
+          "regular_points_spent": 0.0,
+          "express_points_spent": 0.0
+        }
+      }
+    ]
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("model_feature_schema_version")) {
+    bru.setVar("model_feature_schema_version", "x5-v1");
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.method: eq response
+  res.body.variant: eq null
+  res.body.score_type: eq conversion_probability
+  res.body.scores: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns conversion probability scores with null probabilities", function() {
+    const data = res.getBody();
+    expect(data.method).to.equal("response");
+    expect(data.variant).to.be.null;
+    expect(data.score_type).to.equal("conversion_probability");
+    expect(data.scores).to.be.an("array");
+    expect(data.scores.length).to.equal(3);
+    expect(data.scores[0].customer_id).to.equal("KH000001");
+    expect(data.scores[0].score).to.be.a("number");
+    expect(data.scores[0].p_treated).to.be.null;
+    expect(data.scores[0].p_control).to.be.null;
+  });
+}

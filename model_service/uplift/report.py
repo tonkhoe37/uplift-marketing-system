@@ -23,7 +23,6 @@ QUALITY_LABELS = {
 }
 
 LIMITATIONS_BASE = [
-    "Feature ẩn danh nên không diễn giải được ý nghĩa nghiệp vụ của từng biến.",
     "Không có dữ liệu chi phí nên không tính ROI hay lợi nhuận ròng.",
     "Kết quả là đánh giá offline trên dữ liệu thử nghiệm; chỉ có giá trị trong bối cảnh dataset.",
     "Treatment là việc được chỉ định can thiệp, nên hiệu ứng đo được là ITT.",

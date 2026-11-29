@@ -1,0 +1,236 @@
+:root {
+  --ink: #1d2433;
+  --ink-soft: #5b6475;
+  --muted: #898781;
+  --line: #e3e6ec;
+  --page: #f4f6f9;
+  --primary: #3949ab;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Số trong bảng và trục thẳng cột với nhau */
+.ant-table,
+.recharts-cartesian-axis-tick,
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.page {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 24px 28px 64px;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.page-head h1 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+
+.page-head p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 72ch;
+}
+
+.section-gap > * + * {
+  margin-top: 16px;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.null-cell {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Thanh MOCK: sọc chéo để không thể nhầm với dữ liệu thật */
+.mock-strip {
+  background: repeating-linear-gradient(-45deg, #fff4e5, #fff4e5 12px, #ffe7c2 12px, #ffe7c2 24px);
+  border-bottom: 1px solid #f5c26b;
+  color: #7a4100;
+  padding: 8px 28px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mock-strip small {
+  font-weight: 400;
+  color: #8a5a1c;
+}
+
+/* Thẻ "phiếu ưu đãi": dấu hiệu nhận diện duy nhất của giao diện, dùng cho hạn mức K */
+.ticket {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket-stub {
+  background: #eef0fa;
+  padding: 18px 20px;
+  border-right: 2px dashed #c5cae9;
+  position: relative;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  right: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--page);
+  border: 1px solid var(--line);
+}
+
+.ticket-stub::before {
+  top: -11px;
+}
+
+.ticket-stub::after {
+  bottom: -11px;
+}
+
+.ticket-stub .k-value {
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.ticket-stub .k-label {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.ticket-body {
+  padding: 16px 22px;
+}
+
+@media (max-width: 720px) {
+  .ticket {
+    grid-template-columns: 1fr;
+  }
+  .ticket-stub {
+    border-right: none;
+    border-bottom: 2px dashed #c5cae9;
+  }
+  .ticket-stub::before,
+  .ticket-stub::after {
+    display: none;
+  }
+  .page {
+    padding: 16px 14px 48px;
+  }
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.chart-caption {
+  color: var(--ink-soft);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.brand {
+  padding: 18px 20px 14px;
+  color: #fff;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.brand-sub {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+
+.sider-foot {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  padding: 12px 20px 20px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.step-num {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.flow-steps .ant-steps-item-title {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.ant-layout, .ant-layout-content { min-width: 0; }
+.ant-card { border-color: #e3e6ec; }
+.ant-card-head-title { white-space: normal; }
+.ant-table-cell { overflow-wrap: anywhere; }

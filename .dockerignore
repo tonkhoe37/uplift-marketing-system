@@ -1,0 +1,20 @@
+# Ngữ cảnh build ở thư mục gốc chỉ dùng cho backend/Dockerfile.model-integration
+# (cần model_service/uplift, app, contracts, config). Loại bỏ phần nặng và không liên quan.
+.git
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/*.log
+.env
+**/.env
+model_service/data
+model_service/artifacts
+model_service/artifacts_synthetic
+model_service/research_synthetic
+model_service/tests
+frontend
+bruno
+mock-model
+docs

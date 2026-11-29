@@ -1,0 +1,38 @@
+meta {
+  name: B13 - Export Allocation CSV (Scope Selected)
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/api/v1/allocations/{{allocation_id}}/export?scope=selected
+  body: none
+  auth: none
+}
+
+params:query {
+  scope: selected
+}
+
+assert {
+  res.status: eq 200
+  res.headers['content-type']: contains text/csv
+}
+
+tests {
+  test("status code is 200 and Content-Type is text/csv", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("content-type")).to.include("text/csv");
+  });
+
+  test("CSV header matches scope=selected schema and preserves rank order", function() {
+    const body = res.getBody();
+    expect(body).to.be.a("string");
+    const lines = body.trim().split(/\r?\n/);
+    expect(lines[0]).to.equal("rank,customer_id,score");
+    expect(lines.length).to.equal(4);
+    expect(lines[1].startsWith("1,")).to.be.true;
+    expect(lines[2].startsWith("2,")).to.be.true;
+    expect(lines[3].startsWith("3,")).to.be.true;
+  });
+}

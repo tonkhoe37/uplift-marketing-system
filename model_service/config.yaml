@@ -1,36 +1,59 @@
-# Cấu hình cho dữ liệu THẬT: Criteo Uplift Prediction Dataset v2.1
-# Tải dữ liệu:  python scripts/download_criteo.py   (tạo data/raw/criteo.parquet)
+# Cấu hình dữ liệu THẬT: X5 RetailHero Uplift Modeling (chuỗi bán lẻ X5, Nga, 2019)
+# Tải và dựng feature:  python scripts/download_x5.py   (tạo data/raw/x5.parquet)
+# Chạy pipeline:        python scripts/run_all.py
 
 dataset:
-  name: CRITEO-UPLIFT-v2.1
-  short: criteo
-  version: "2.1"
-  source_url: https://ailab.criteo.com/criteo-uplift-prediction-dataset/
-  path: data/raw/criteo.parquet        # .parquet hoặc .csv
-  mock: false                          # true chỉ dùng cho dữ liệu giả
+  name: X5-RETAILHERO-UPLIFT
+  short: x5
+  version: "2019"
+  source_url: https://ods.ai/competitions/x5-retailhero-uplift-modeling/data
+  path: data/raw/x5.parquet
+  mock: false
 
 columns:
-  features: [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
-  treatment: treatment                 # cột gán ngẫu nhiên (KHÔNG dùng 'exposure')
-  outcome: conversion                  # outcome chính
-  secondary_outcome: visit             # chỉ phân tích thêm trong báo cáo, không đưa vào API
-  never_features: [treatment, exposure, visit, conversion]
+  features: [age, gender_f, gender_m, days_since_issue, has_redeemed, days_issue_to_redeem,
+             n_transactions, n_transactions_30d, total_spend, spend_30d, avg_check,
+             recency_days, tenure_days, n_stores, avg_items_per_txn,
+             regular_points_received, express_points_received, regular_points_spent, express_points_spent]
+  feature_descriptions:
+    age: "Tuổi khách (tuổi lỗi nhập < 14 hoặc > 100 để trống)"
+    gender_f: "Giới tính nữ (1/0)"
+    gender_m: "Giới tính nam (1/0); cả hai bằng 0 là không rõ"
+    days_since_issue: "Số ngày từ lúc làm thẻ thành viên tới ngày tham chiếu"
+    has_redeemed: "Đã từng đổi điểm thưởng trước chiến dịch (1/0)"
+    days_issue_to_redeem: "Số ngày từ lúc làm thẻ tới lần đổi điểm đầu tiên (trống nếu chưa đổi)"
+    n_transactions: "Số lần mua (giao dịch) trong lịch sử trước chiến dịch"
+    n_transactions_30d: "Số lần mua trong 30 ngày cuối"
+    total_spend: "Tổng tiền đã chi (rúp)"
+    spend_30d: "Tiền đã chi trong 30 ngày cuối (rúp)"
+    avg_check: "Giá trị trung bình mỗi lần mua (rúp)"
+    recency_days: "Số ngày từ lần mua gần nhất tới ngày tham chiếu"
+    tenure_days: "Số ngày từ lần mua đầu tiên (trong dữ liệu) tới ngày tham chiếu"
+    n_stores: "Số cửa hàng khác nhau đã mua"
+    avg_items_per_txn: "Số dòng sản phẩm trung bình mỗi lần mua"
+    regular_points_received: "Tổng điểm thưởng thường đã nhận"
+    express_points_received: "Tổng điểm thưởng khuyến mãi đã nhận"
+    regular_points_spent: "Tổng điểm thưởng thường đã tiêu"
+    express_points_spent: "Tổng điểm thưởng khuyến mãi đã tiêu"
+  treatment: treatment_flg             # 1 = được liên lạc gửi ưu đãi, 0 = không (gán ngẫu nhiên)
+  outcome: target                      # 1 = có mua trong thời gian chiến dịch
+  never_features: [client_id, treatment_flg, target]
 
 treatment:
-  treatment_value: 1                   # giá trị trong cột treatment ứng với "được can thiệp"
+  treatment_value: 1
   control_value: 0
   treatment_id: T1
   treatment_code: "1"
   control_code: "0"
-  label: "Được nhắm quảng cáo (treatment=1) so với không (treatment=0)"
+  label: "Được liên lạc gửi ưu đãi (treatment_flg=1) so với không (treatment_flg=0)"
   verified: true
-  source: "Tài liệu Criteo: treatment 1 = treated, 0 = control"
+  source: "Mô tả dữ liệu RetailHero (ods.ai) và scikit-uplift: treatment_flg = có thực hiện liên lạc, target = khách có mua"
 
 split:
   seed: 2026
-  test_frac: 0.20                      # Criteo không có test sẵn -> tách ngẫu nhiên, phân tầng theo (T, Y)
-  val_frac: 0.20                       # tính trên phần còn lại sau khi tách test
-  max_train_rows: 2000000              # lấy mẫu train nếu lớn hơn (KHÔNG lấy mẫu test)
+  test_frac: 0.20
+  val_frac: 0.20
+  max_train_rows: 2000000              # X5 chỉ ~200 nghìn khách -> không lấy mẫu
 
 models:
   lr_C: [0.1, 1.0]
@@ -46,12 +69,19 @@ evaluation:
   bootstrap_seed: 2026
   qini_step_pct: 5
   n_calibration_bins: 10
-  random_policy_seeds: 20              # số seed Random dùng để đối chiếu
+  random_policy_seeds: 20
   stability_runs: 5
   stability_seeds: [2026, 2027, 2028, 2029, 2030]
 
+report:
+  limitations:
+    - "Không có dữ liệu chi phí ưu đãi nên không tính ROI hay lợi nhuận ròng."
+    - "Kết quả là đánh giá offline trên một chiến dịch của một chuỗi bán lẻ; chỉ có giá trị trong bối cảnh dataset."
+    - "Treatment là việc được chỉ định liên lạc, nên hiệu ứng đo được là ITT (không biết khách có đọc tin hay không)."
+    - "Feature được nhóm tự tính từ lịch sử mua; cách tính khác có thể cho kết quả khác."
+
 service:
-  feature_schema_version: criteo-v1
+  feature_schema_version: x5-v1
   max_batch_size: 1000
 
 paths:

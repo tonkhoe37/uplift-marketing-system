@@ -1,0 +1,67 @@
+meta {
+  name: B06 - Create Campaign
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/campaigns
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Bruno Smoke Campaign",
+    "description": "Smoke campaign created by Bruno automation",
+    "treatment_id": "{{treatment_id}}",
+    "budget": {
+      "k": 3,
+      "k_pct": null
+    }
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("treatment_id")) {
+    bru.setVar("treatment_id", "T_MOCK");
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    const data = res.getBody();
+    if (data && data.campaign_id) {
+      bru.setVar("campaign_id", data.campaign_id);
+      try { bru.setEnvVar("campaign_id", data.campaign_id); } catch(e) {}
+    }
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.campaign_id: isDefined
+  res.body.treatment_id: eq {{treatment_id}}
+  res.body.budget.k: eq 3
+}
+
+tests {
+  test("status code is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("campaign created with valid ID, treatment, and budget", function() {
+    const data = res.getBody();
+    expect(data.campaign_id).to.be.a("string");
+    expect(data.campaign_id.startsWith("cmp_")).to.be.true;
+    expect(data.name).to.equal("Bruno Smoke Campaign");
+    expect(data.treatment_id).to.equal(bru.getVar("treatment_id") || "T_MOCK");
+    expect(data.budget.k).to.equal(3);
+    expect(data.budget.k_pct).to.be.null;
+    expect(data.created_at).to.be.a("string");
+  });
+}

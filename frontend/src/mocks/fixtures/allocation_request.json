@@ -1,0 +1,11 @@
+{
+  "campaign_id": "cmp_90449357c1b7",
+  "batch_id": "bat_03cf6fa9bf65",
+  "method": "uplift",
+  "variant": "default",
+  "seed": 42,
+  "budget": {
+    "k": 3,
+    "k_pct": null
+  }
+}

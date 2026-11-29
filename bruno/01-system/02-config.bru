@@ -1,0 +1,55 @@
+meta {
+  name: B02 - Application Config
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/config
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    const data = res.getBody();
+    if (data.feature_schema_version) {
+      bru.setVar("feature_schema_version", data.feature_schema_version);
+      try { bru.setEnvVar("feature_schema_version", data.feature_schema_version); } catch(e) {}
+    }
+    if (data.treatment && data.treatment.treatment_id) {
+      bru.setVar("treatment_id", data.treatment.treatment_id);
+      try { bru.setEnvVar("treatment_id", data.treatment.treatment_id); } catch(e) {}
+    }
+    if (data.model_version) {
+      bru.setVar("model_version", data.model_version);
+      try { bru.setEnvVar("model_version", data.model_version); } catch(e) {}
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.model_ready: eq true
+  res.body.treatment.treatment_id: isDefined
+  res.body.feature_schema_version: isDefined
+  res.body.methods: isDefined
+  res.body.features: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("config contains required model, treatment, and features metadata", function() {
+    const data = res.getBody();
+    expect(data.model_ready).to.equal(true);
+    expect(data.feature_schema_version).to.be.a("string");
+    expect(data.treatment.treatment_id).to.be.a("string");
+    expect(data.methods).to.be.an("array");
+    expect(data.features).to.be.an("array");
+    expect(data.limits.max_customers_per_batch).to.equal(5000);
+    expect(data.limits.max_k).to.equal(5000);
+  });
+}

@@ -1,0 +1,130 @@
+meta {
+  name: M03 - Predict (Uplift S-Learner)
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{modelBaseUrl}}/v1/predict
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "method": "uplift",
+    "variant": "s_learner",
+    "expected_feature_schema_version": "{{model_feature_schema_version}}",
+    "customers": [
+      {
+        "customer_id": "KH000001",
+        "features": {
+          "age": 39.0,
+          "gender_f": 0.0,
+          "gender_m": 0.0,
+          "days_since_issue": 718.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 154.799,
+          "n_transactions": 8.0,
+          "n_transactions_30d": 0.0,
+          "total_spend": 3894.01,
+          "spend_30d": 0.0,
+          "avg_check": 486.751,
+          "recency_days": 38.291,
+          "tenure_days": 101.726,
+          "n_stores": 7.0,
+          "avg_items_per_txn": 3.75,
+          "regular_points_received": 39.0,
+          "express_points_received": 0.0,
+          "regular_points_spent": 18.0,
+          "express_points_spent": 0.0
+        }
+      },
+      {
+        "customer_id": "KH000002",
+        "features": {
+          "age": 43.0,
+          "gender_f": 1.0,
+          "gender_m": 0.0,
+          "days_since_issue": 295.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 27.042,
+          "n_transactions": 7.0,
+          "n_transactions_30d": 2.0,
+          "total_spend": 3722.65,
+          "spend_30d": 1056.05,
+          "avg_check": 531.807,
+          "recency_days": 15.243,
+          "tenure_days": 105.911,
+          "n_stores": 7.0,
+          "avg_items_per_txn": 3.857,
+          "regular_points_received": 37.1,
+          "express_points_received": 0.0,
+          "regular_points_spent": 355.0,
+          "express_points_spent": 0.0
+        }
+      },
+      {
+        "customer_id": "KH000003",
+        "features": {
+          "age": 19.0,
+          "gender_f": 1.0,
+          "gender_m": 0.0,
+          "days_since_issue": 362.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 152.924,
+          "n_transactions": 15.0,
+          "n_transactions_30d": 0.0,
+          "total_spend": 7811.17,
+          "spend_30d": 0.0,
+          "avg_check": 520.745,
+          "recency_days": 39.23,
+          "tenure_days": 115.662,
+          "n_stores": 15.0,
+          "avg_items_per_txn": 4.267,
+          "regular_points_received": 77.9,
+          "express_points_received": 0.0,
+          "regular_points_spent": 278.0,
+          "express_points_spent": 0.0
+        }
+      }
+    ]
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("model_feature_schema_version")) {
+    bru.setVar("model_feature_schema_version", "x5-v1");
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.method: eq uplift
+  res.body.variant: eq s_learner
+  res.body.score_type: eq uplift_probability_delta
+  res.body.scores: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns uplift probability delta scores with p_treated and p_control for s_learner", function() {
+    const data = res.getBody();
+    expect(data.method).to.equal("uplift");
+    expect(data.variant).to.equal("s_learner");
+    expect(data.score_type).to.equal("uplift_probability_delta");
+    expect(data.scores).to.be.an("array");
+    expect(data.scores.length).to.equal(3);
+    expect(data.scores[0].customer_id).to.equal("KH000001");
+    expect(data.scores[0].score).to.be.a("number");
+    expect(data.scores[0].p_treated).to.be.a("number");
+    expect(data.scores[0].p_control).to.be.a("number");
+  });
+}

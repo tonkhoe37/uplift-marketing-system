@@ -52,7 +52,7 @@ def main(argv=None):
     dv = meta["default_variant"]
     pos = sum(r[dv]["delta_vs_response"] > 0 for r in runs)
     write_json(art / "stability.json", {"k_primary_pct": primary, "default_variant": dv, "runs": runs})
-    log(f"{dv}: Δ so với Response > 0 trong {pos}/{len(runs)} lần. Đã lưu artifacts/stability.json")
+    log(f"{dv}: Δ so với Response > 0 trong {pos}/{len(runs)} lần. Đã lưu {cfg.artifacts_dir.name}/stability.json")
 
 
 if __name__ == "__main__":

@@ -81,6 +81,7 @@ def main(argv=None):
         "model_version": model_version,
         "feature_schema_version": cfg["service"]["feature_schema_version"],
         "features": feats,
+        "feature_descriptions": cfg.feature_descriptions,
         "dataset": {"name": ds["name"], "version": ds.get("version"), "source_url": ds.get("source_url"),
                     "mock": bool(ds["mock"])},
         "treatment": {k: t[k] for k in ("treatment_id", "treatment_code", "control_code", "label", "verified")},
@@ -91,6 +92,7 @@ def main(argv=None):
         "propensity_notes": f"e trên train = {e:.4f}; trên test = {split_meta['propensity_test']:.4f}",
         "chosen": chosen,
         "max_batch_size": cfg["service"]["max_batch_size"],
+        **({"limitations": list(cfg["report"]["limitations"])} if cfg.raw.get("report", {}).get("limitations") else {}),
         "config": cfg.path.name,
         "config_sha256": cfg.sha256(),
         "created_at": now_iso(),
@@ -101,7 +103,7 @@ def main(argv=None):
     log(f"\nChọn: response={chosen['response']['base']} {chosen['response']['params']}, "
         f"s_learner={chosen['s_learner']['base']}, t_learner={chosen['t_learner']['base']}")
     log(f"default_variant = {default_variant} (Inc@{primary}% trên validation: S={inc_s:.2f}, T={inc_t:.2f})")
-    log(f"model_version = {model_version}. Đã lưu artifacts/models/ và artifacts/model_meta.json")
+    log(f"model_version = {model_version}. Đã lưu {art.name}/models/ và {art.name}/model_meta.json")
 
 
 if __name__ == "__main__":

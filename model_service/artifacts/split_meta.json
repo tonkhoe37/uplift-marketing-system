@@ -1,26 +1,26 @@
 {
-  "created_at": "2026-11-25T10:48:33Z",
+  "created_at": "2026-11-29T10:41:02Z",
   "config": "config.yaml",
-  "config_sha256": "bb321f837e0da6cc4614f515d5408671f87a210a1110b306f7905f72ed9ad948",
-  "dataset": "CRITEO-UPLIFT-v2.1",
-  "n_total": 13979592,
+  "config_sha256": "0321ce8bf5840584f60b44b96e46996526ca8581d2e64a0dca23485f1d1b42ae",
+  "dataset": "X5-RETAILHERO-UPLIFT",
+  "n_total": 200039,
   "n": {
-    "train": 1999999,
-    "val": 2236735,
-    "test": 2795919
+    "train": 128025,
+    "val": 32006,
+    "test": 40008
   },
   "positives": {
-    "train": 5833,
-    "val": 6524,
-    "test": 8155
+    "train": 79361,
+    "val": 19840,
+    "test": 24801
   },
   "treated": {
-    "train": 1700000,
-    "val": 1901225,
-    "test": 2376531
+    "train": 63988,
+    "val": 15997,
+    "test": 19996
   },
-  "propensity_train": 0.8500004250002124,
-  "propensity_test": 0.8499999463503771,
+  "propensity_train": 0.49980863112673307,
+  "propensity_test": 0.4998000399920016,
   "split": {
     "seed": 2026,
     "test_frac": 0.2,

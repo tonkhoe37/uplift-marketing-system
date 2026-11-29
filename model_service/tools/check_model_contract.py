@@ -12,9 +12,7 @@ Exit code 0 = tất cả PASS.
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
-import io
 import json
 import math
 import random

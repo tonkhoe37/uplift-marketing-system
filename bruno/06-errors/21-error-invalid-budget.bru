@@ -1,0 +1,51 @@
+meta {
+  name: Error - Invalid Budget
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/api/v1/campaigns
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Campaign With Both k and k_pct",
+    "description": "Validation test for budget constraints",
+    "treatment_id": "{{treatment_id}}",
+    "budget": {
+      "k": 10,
+      "k_pct": 20
+    }
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("treatment_id")) {
+    bru.setVar("treatment_id", "T_MOCK");
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_BUDGET
+}
+
+tests {
+  test("status code is 400", function() {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("returns standard error envelope with INVALID_BUDGET", function() {
+    const data = res.getBody();
+    expect(data).to.have.property("error");
+    expect(data.error.code).to.equal("INVALID_BUDGET");
+    expect(data.error.message).to.be.a("string");
+  });
+}

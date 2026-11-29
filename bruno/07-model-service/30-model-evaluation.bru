@@ -1,0 +1,34 @@
+meta {
+  name: M04 - Model Evaluation Report
+  type: http
+  seq: 30
+}
+
+get {
+  url: {{modelBaseUrl}}/v1/evaluation
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.evaluation_status: isDefined
+  res.body.results: isDefined
+  res.body.auuc: isDefined
+  res.body.qini_curves: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns offline model evaluation report with AUUC and Qini curves", function() {
+    const data = res.getBody();
+    expect(data.evaluation_status).to.be.a("string");
+    expect(data.results).to.be.an("array");
+    expect(data).to.have.property("auuc");
+    expect(data).to.have.property("qini_curves");
+    expect(data).to.have.property("conclusion");
+  });
+}
