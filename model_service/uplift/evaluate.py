@@ -181,7 +181,7 @@ def evaluate(df: pd.DataFrame, features: list[str], e: float, models: dict, meta
     level, supports = decide_conclusion(passed["Q6"], d_primary["delta_vs_random"]["ci95_lower"], passed["Q7"],
                                         d_primary["delta_vs_response"]["value"])
     text = _conclusion_text(level, default_variant, primary, d_primary, meta)
-    limitations = list(LIMITATIONS_BASE)
+    limitations = list(meta.get("limitations") or LIMITATIONS_BASE)
     limitations += meta.get("extra_limitations", [])
 
     # ---- Random theo nhiều seed (đối chiếu với giá trị kỳ vọng)
@@ -261,6 +261,12 @@ def evaluate(df: pd.DataFrame, features: list[str], e: float, models: dict, meta
             "uplift_calibration": calib,
             "quality_checks": quality,
         },
+        "segment_profile": segment_profile(
+            X, T, Y, features, meta.get("feature_descriptions") or {},
+            {"all": np.arange(n), "response": sel_order["response"][:M.k_from_pct(n, primary)],
+             "uplift": sel_order[default_variant][:M.k_from_pct(n, primary)]},
+            {"all": "Tất cả khách", "response": f"Response chọn (top {primary}%)",
+             "uplift": f"Uplift chọn (top {primary}%)"}, primary, default_variant),
         "conclusion": {"level": level, "supports_uplift_over_baselines": supports, "text": text,
                        "limitations": limitations},
         "error_message": None,
@@ -282,11 +288,48 @@ def evaluate(df: pd.DataFrame, features: list[str], e: float, models: dict, meta
     return report, extra
 
 
+def segment_profile(X: np.ndarray, T: np.ndarray, Y: np.ndarray, features: list[str], descriptions: dict,
+                    groups: dict[str, np.ndarray], labels: dict[str, str], k_pct: float, variant: str) -> dict:
+    """Chân dung từng nhóm khách (tất cả / Response chọn / Uplift chọn tại K chính) trên tập đánh giá.
+
+    - Tỷ lệ mua thực tế ở nhóm không được tặng (control) và được tặng (treatment), chênh lệch kèm CI 95%:
+      cho thấy nhóm đó "vốn đã mua" bao nhiêu và ưu đãi làm tăng thêm bao nhiêu.
+    - Trung bình từng feature và độ lệch chuẩn hóa so với toàn bộ khách: cho thấy mỗi phương pháp chọn kiểu khách nào.
+    """
+    Xd = X.astype(np.float64)
+    mean_all = np.nanmean(Xd, axis=0)
+    std_all = np.nanstd(Xd, axis=0)
+    out_groups, means = [], {}
+    for key, idx in groups.items():
+        t, y = T[idx], Y[idx]
+        d, lo, hi = M.diff_in_means_ci(t, y)
+        out_groups.append({
+            "key": key, "label": labels[key], "n": int(len(idx)),
+            "control_purchase_rate": float(y[t == 0].mean()) if (t == 0).any() else None,
+            "treated_purchase_rate": float(y[t == 1].mean()) if (t == 1).any() else None,
+            "observed_uplift": d, "ci95_lower": lo, "ci95_upper": hi,
+        })
+        with np.errstate(invalid="ignore"):
+            means[key] = np.nanmean(Xd[idx], axis=0) if len(idx) else np.full(len(features), np.nan)
+    feats = []
+    for j, f in enumerate(features):
+        row = {"name": f, "description": descriptions.get(f), "mean": {k: means[k][j] for k in groups}, "std_diff_vs_all": {}}
+        for k in groups:
+            if k != "all":
+                row["std_diff_vs_all"][k] = (means[k][j] - mean_all[j]) / std_all[j] if std_all[j] > 0 else 0.0
+        feats.append(row)
+    feats.sort(key=lambda r: -abs(r["std_diff_vs_all"].get("uplift", 0.0) or 0.0))
+    return {"k_pct": k_pct, "uplift_variant": variant, "groups": out_groups, "features": feats,
+            "definition": "Nhóm Response/Uplift = khách được mỗi phương pháp chọn tại K chính trên tập đánh giá. "
+                          "Tỷ lệ mua tính riêng trong nhóm control và nhóm treatment; chênh lệch là uplift quan sát được. "
+                          "std_diff_vs_all = (trung bình nhóm − trung bình tất cả) / độ lệch chuẩn của tất cả."}
+
+
 def _conclusion_text(level: str, variant: str, primary: float, row: dict, meta: dict) -> str:
     d = row["delta_vs_response"]
     dr = row["delta_vs_random"]
     base = (f"Tại K = {primary}%, Uplift ({variant}) tạo thêm ước lượng {row['incremental_conversions_at_k']:.2f} "
-            f"chuyển đổi; Δ so với Response = {d['value']:.2f} (CI95 [{d['ci95_lower']:.2f}, {d['ci95_upper']:.2f}]), "
+            f"lượt mua tăng thêm; Δ so với Response = {d['value']:.2f} (CI95 [{d['ci95_lower']:.2f}, {d['ci95_upper']:.2f}]), "
             f"Δ so với Random = {dr['value']:.2f} (CI95 [{dr['ci95_lower']:.2f}, {dr['ci95_upper']:.2f}]). ")
     msg = {"evidence": "Có bằng chứng Uplift tốt hơn cả Response và Random tại K chính, và kết quả ổn định.",
            "no_improvement": "Uplift không tốt hơn Response tại K chính.",

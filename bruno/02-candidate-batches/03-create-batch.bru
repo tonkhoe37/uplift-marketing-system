@@ -1,0 +1,263 @@
+meta {
+  name: B03 - Create Candidate Batch
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/candidate-batches
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Bruno Smoke Batch",
+    "expected_feature_schema_version": "{{feature_schema_version}}",
+    "customers": [
+      {
+        "customer_id": "C001",
+        "eligible": true,
+        "features": {
+          "age": null,
+          "gender_f": 0.0,
+          "gender_m": 0.0,
+          "days_since_issue": 897.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 227.329,
+          "n_transactions": 10.0,
+          "n_transactions_30d": 2.0,
+          "total_spend": 8870.27,
+          "spend_30d": 1700.41,
+          "avg_check": 887.027,
+          "recency_days": 28.727,
+          "tenure_days": 111.916,
+          "n_stores": 10.0,
+          "avg_items_per_txn": 5.8,
+          "regular_points_received": 88.6,
+          "express_points_received": 20.0,
+          "regular_points_spent": 173.0,
+          "express_points_spent": 20.0
+        }
+      },
+      {
+        "customer_id": "C002",
+        "eligible": true,
+        "features": {
+          "age": null,
+          "gender_f": 0.0,
+          "gender_m": 0.0,
+          "days_since_issue": 371.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 294.505,
+          "n_transactions": 6.0,
+          "n_transactions_30d": 0.0,
+          "total_spend": 2647.51,
+          "spend_30d": 0.0,
+          "avg_check": 441.252,
+          "recency_days": 83.409,
+          "tenure_days": 108.29,
+          "n_stores": 6.0,
+          "avg_items_per_txn": 5.333,
+          "regular_points_received": 26.5,
+          "express_points_received": 0.0,
+          "regular_points_spent": 249.0,
+          "express_points_spent": 10.0
+        }
+      },
+      {
+        "customer_id": "C003",
+        "eligible": false,
+        "features": {
+          "age": null,
+          "gender_f": 0.0,
+          "gender_m": 0.0,
+          "days_since_issue": 718.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 154.799,
+          "n_transactions": 8.0,
+          "n_transactions_30d": 0.0,
+          "total_spend": 3894.01,
+          "spend_30d": 0.0,
+          "avg_check": 486.751,
+          "recency_days": 38.291,
+          "tenure_days": 101.726,
+          "n_stores": 7.0,
+          "avg_items_per_txn": 3.75,
+          "regular_points_received": 39.0,
+          "express_points_received": 0.0,
+          "regular_points_spent": 18.0,
+          "express_points_spent": 0.0
+        }
+      },
+      {
+        "customer_id": "C004",
+        "eligible": true,
+        "features": {
+          "age": null,
+          "gender_f": 1.0,
+          "gender_m": 0.0,
+          "days_since_issue": 295.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 27.042,
+          "n_transactions": 7.0,
+          "n_transactions_30d": 2.0,
+          "total_spend": 3722.65,
+          "spend_30d": 1056.05,
+          "avg_check": 531.807,
+          "recency_days": 15.243,
+          "tenure_days": 105.911,
+          "n_stores": 7.0,
+          "avg_items_per_txn": 3.857,
+          "regular_points_received": 37.1,
+          "express_points_received": 0.0,
+          "regular_points_spent": 355.0,
+          "express_points_spent": 0.0
+        }
+      },
+      {
+        "customer_id": "C005",
+        "eligible": true,
+        "features": {
+          "age": null,
+          "gender_f": 1.0,
+          "gender_m": 0.0,
+          "days_since_issue": 362.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 152.924,
+          "n_transactions": 15.0,
+          "n_transactions_30d": 0.0,
+          "total_spend": 7811.17,
+          "spend_30d": 0.0,
+          "avg_check": 520.745,
+          "recency_days": 39.23,
+          "tenure_days": 115.662,
+          "n_stores": 15.0,
+          "avg_items_per_txn": 4.267,
+          "regular_points_received": 77.9,
+          "express_points_received": 0.0,
+          "regular_points_spent": 278.0,
+          "express_points_spent": 0.0
+        }
+      },
+      {
+        "customer_id": "C006",
+        "eligible": true,
+        "features": {
+          "age": null,
+          "gender_f": 1.0,
+          "gender_m": 0.0,
+          "days_since_issue": 592.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 84.218,
+          "n_transactions": 1.0,
+          "n_transactions_30d": 0.0,
+          "total_spend": 510.64,
+          "spend_30d": 0.0,
+          "avg_check": 510.64,
+          "recency_days": 82.543,
+          "tenure_days": 82.543,
+          "n_stores": 1.0,
+          "avg_items_per_txn": 2.0,
+          "regular_points_received": 5.1,
+          "express_points_received": 10.0,
+          "regular_points_spent": 0.0,
+          "express_points_spent": 0.0
+        }
+      },
+      {
+        "customer_id": "C007",
+        "eligible": true,
+        "features": {
+          "age": null,
+          "gender_f": 0.0,
+          "gender_m": 0.0,
+          "days_since_issue": 446.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 215.261,
+          "n_transactions": 9.0,
+          "n_transactions_30d": 1.0,
+          "total_spend": 7568.21,
+          "spend_30d": 645.02,
+          "avg_check": 840.912,
+          "recency_days": 29.895,
+          "tenure_days": 107.668,
+          "n_stores": 8.0,
+          "avg_items_per_txn": 3.889,
+          "regular_points_received": 75.8,
+          "express_points_received": 20.0,
+          "regular_points_spent": 0.0,
+          "express_points_spent": 0.0
+        }
+      },
+      {
+        "customer_id": "C008",
+        "eligible": true,
+        "features": {
+          "age": null,
+          "gender_f": 0.0,
+          "gender_m": 0.0,
+          "days_since_issue": 875.0,
+          "has_redeemed": 1.0,
+          "days_issue_to_redeem": 45.258,
+          "n_transactions": 4.0,
+          "n_transactions_30d": 0.0,
+          "total_spend": 1646.85,
+          "spend_30d": 0.0,
+          "avg_check": 411.712,
+          "recency_days": 85.494,
+          "tenure_days": 102.619,
+          "n_stores": 4.0,
+          "avg_items_per_txn": 3.75,
+          "regular_points_received": 16.5,
+          "express_points_received": 0.0,
+          "regular_points_spent": 0.0,
+          "express_points_spent": 0.0
+        }
+      }
+    ]
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("feature_schema_version")) {
+    bru.setVar("feature_schema_version", "x5-v1");
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    const data = res.getBody();
+    if (data && data.batch_id) {
+      bru.setVar("batch_id", data.batch_id);
+      try { bru.setEnvVar("batch_id", data.batch_id); } catch(e) {}
+    }
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.batch_id: isDefined
+  res.body.total_customers: eq 8
+  res.body.eligible_customers: eq 7
+}
+
+tests {
+  test("status code is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("candidate batch created with 8 customers and 7 eligible", function() {
+    const data = res.getBody();
+    expect(data.batch_id).to.be.a("string");
+    expect(data.batch_id.startsWith("bat_")).to.be.true;
+    expect(data.total_customers).to.equal(8);
+    expect(data.eligible_customers).to.equal(7);
+    expect(data.feature_schema_version).to.be.a("string");
+    expect(data.created_at).to.be.a("string");
+  });
+}

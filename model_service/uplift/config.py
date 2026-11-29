@@ -25,6 +25,10 @@ class Config:
         return list(self.raw["columns"]["features"])
 
     @property
+    def feature_descriptions(self) -> dict[str, str]:
+        return dict(self.raw["columns"].get("feature_descriptions") or {})
+
+    @property
     def treatment_col(self) -> str:
         return self.raw["columns"]["treatment"]
 

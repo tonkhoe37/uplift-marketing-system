@@ -1,0 +1,33 @@
+meta {
+  name: B08 - Get Campaign Detail
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/v1/campaigns/{{campaign_id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.campaign_id: eq {{campaign_id}}
+  res.body.budget.k: eq 3
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns campaign detail matching captured campaign_id", function() {
+    const data = res.getBody();
+    const campaignId = bru.getVar("campaign_id");
+    if (campaignId) {
+      expect(data.campaign_id).to.equal(campaignId);
+    }
+    expect(data.treatment_id).to.equal(bru.getVar("treatment_id") || "T_MOCK");
+    expect(data.budget.k).to.equal(3);
+  });
+}

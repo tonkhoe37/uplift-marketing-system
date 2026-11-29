@@ -1,0 +1,11 @@
+{
+  "campaign_id": "cmp_90449357c1b7",
+  "name": "Coupon tháng 12",
+  "description": "Kịch bản demo",
+  "treatment_id": "T_MOCK",
+  "budget": {
+    "k": null,
+    "k_pct": 20
+  },
+  "created_at": "2026-11-20T14:05:42.011Z"
+}

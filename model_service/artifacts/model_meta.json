@@ -1,38 +1,66 @@
 {
-  "model_version": "criteo-s-lr-20261125",
-  "feature_schema_version": "criteo-v1",
+  "model_version": "x5-s-hgb-20261129",
+  "feature_schema_version": "x5-v1",
   "features": [
-    "f0",
-    "f1",
-    "f2",
-    "f3",
-    "f4",
-    "f5",
-    "f6",
-    "f7",
-    "f8",
-    "f9",
-    "f10",
-    "f11"
+    "age",
+    "gender_f",
+    "gender_m",
+    "days_since_issue",
+    "has_redeemed",
+    "days_issue_to_redeem",
+    "n_transactions",
+    "n_transactions_30d",
+    "total_spend",
+    "spend_30d",
+    "avg_check",
+    "recency_days",
+    "tenure_days",
+    "n_stores",
+    "avg_items_per_txn",
+    "regular_points_received",
+    "express_points_received",
+    "regular_points_spent",
+    "express_points_spent"
   ],
+  "feature_descriptions": {
+    "age": "Tuổi khách (tuổi lỗi nhập < 14 hoặc > 100 để trống)",
+    "gender_f": "Giới tính nữ (1/0)",
+    "gender_m": "Giới tính nam (1/0); cả hai bằng 0 là không rõ",
+    "days_since_issue": "Số ngày từ lúc làm thẻ thành viên tới ngày tham chiếu",
+    "has_redeemed": "Đã từng đổi điểm thưởng trước chiến dịch (1/0)",
+    "days_issue_to_redeem": "Số ngày từ lúc làm thẻ tới lần đổi điểm đầu tiên (trống nếu chưa đổi)",
+    "n_transactions": "Số lần mua (giao dịch) trong lịch sử trước chiến dịch",
+    "n_transactions_30d": "Số lần mua trong 30 ngày cuối",
+    "total_spend": "Tổng tiền đã chi (rúp)",
+    "spend_30d": "Tiền đã chi trong 30 ngày cuối (rúp)",
+    "avg_check": "Giá trị trung bình mỗi lần mua (rúp)",
+    "recency_days": "Số ngày từ lần mua gần nhất tới ngày tham chiếu",
+    "tenure_days": "Số ngày từ lần mua đầu tiên (trong dữ liệu) tới ngày tham chiếu",
+    "n_stores": "Số cửa hàng khác nhau đã mua",
+    "avg_items_per_txn": "Số dòng sản phẩm trung bình mỗi lần mua",
+    "regular_points_received": "Tổng điểm thưởng thường đã nhận",
+    "express_points_received": "Tổng điểm thưởng khuyến mãi đã nhận",
+    "regular_points_spent": "Tổng điểm thưởng thường đã tiêu",
+    "express_points_spent": "Tổng điểm thưởng khuyến mãi đã tiêu"
+  },
   "dataset": {
-    "name": "CRITEO-UPLIFT-v2.1",
-    "version": "2.1",
-    "source_url": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+    "name": "X5-RETAILHERO-UPLIFT",
+    "version": "2019",
+    "source_url": "https://ods.ai/competitions/x5-retailhero-uplift-modeling/data",
     "mock": false
   },
   "treatment": {
     "treatment_id": "T1",
     "treatment_code": "1",
     "control_code": "0",
-    "label": "Được nhắm quảng cáo (treatment=1) so với không (treatment=0)",
+    "label": "Được liên lạc gửi ưu đãi (treatment_flg=1) so với không (treatment_flg=0)",
     "verified": true
   },
-  "treatment_source": "Tài liệu Criteo: treatment 1 = treated, 0 = control",
-  "outcome": "conversion",
+  "treatment_source": "Mô tả dữ liệu RetailHero (ods.ai) và scikit-uplift: treatment_flg = có thực hiện liên lạc, target = khách có mua",
+  "outcome": "target",
   "default_variant": "s_learner",
-  "propensity": 0.8500004250002124,
-  "propensity_notes": "e trên train = 0.8500; trên test = 0.8500",
+  "propensity": 0.49980863112673307,
+  "propensity_notes": "e trên train = 0.4998; trên test = 0.4998",
   "chosen": {
     "response": {
       "policy": "response",
@@ -40,23 +68,25 @@
       "base": "hgb",
       "params": {
         "learning_rate": 0.05,
-        "max_leaf_nodes": 63,
+        "max_leaf_nodes": 31,
         "max_iter": 300
       },
-      "train_seconds": 8.78,
-      "val_metric": 0.9548423257284875,
-      "val_incremental_at_20": 2408.2203566277576
+      "train_seconds": 2.61,
+      "val_metric": 0.7757332963115158,
+      "val_incremental_at_20": 86.50024309500745
     },
     "s_learner": {
       "policy": "uplift",
       "variant": "s_learner",
-      "base": "lr",
+      "base": "hgb",
       "params": {
-        "C": 1.0
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "max_iter": 300
       },
-      "train_seconds": 6.72,
-      "val_metric": 2474.4962110761053,
-      "val_incremental_at_20": 2474.4962110761053
+      "train_seconds": 1.47,
+      "val_metric": 574.5613651662542,
+      "val_incremental_at_20": 574.5613651662542
     },
     "t_learner": {
       "policy": "uplift",
@@ -65,13 +95,19 @@
       "params": {
         "C": 0.1
       },
-      "train_seconds": 3.56,
-      "val_metric": 2445.4756621845095,
-      "val_incremental_at_20": 2445.4756621845095
+      "train_seconds": 0.32,
+      "val_metric": 500.5697745577843,
+      "val_incremental_at_20": 500.5697745577843
     }
   },
   "max_batch_size": 1000,
+  "limitations": [
+    "Không có dữ liệu chi phí ưu đãi nên không tính ROI hay lợi nhuận ròng.",
+    "Kết quả là đánh giá offline trên một chiến dịch của một chuỗi bán lẻ; chỉ có giá trị trong bối cảnh dataset.",
+    "Treatment là việc được chỉ định liên lạc, nên hiệu ứng đo được là ITT (không biết khách có đọc tin hay không).",
+    "Feature được nhóm tự tính từ lịch sử mua; cách tính khác có thể cho kết quả khác."
+  ],
   "config": "config.yaml",
-  "config_sha256": "bb321f837e0da6cc4614f515d5408671f87a210a1110b306f7905f72ed9ad948",
-  "created_at": "2026-11-25T10:51:01Z"
+  "config_sha256": "0321ce8bf5840584f60b44b96e46996526ca8581d2e64a0dca23485f1d1b42ae",
+  "created_at": "2026-11-29T10:41:21Z"
 }

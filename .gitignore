@@ -1,0 +1,38 @@
+# Tài liệu nội bộ / ghi chú agent
+/tai-lieu/
+/AGENTS.md
+/agent.md
+/handoff.md
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+
+# Node / frontend
+node_modules/
+dist/
+coverage/
+
+# Biến môi trường cục bộ (CHỈ commit file mẫu)
+.env
+.env.*
+!.env.example
+!.env.mock
+
+# Editor, hệ điều hành, log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*~

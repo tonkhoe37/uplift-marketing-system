@@ -441,6 +441,106 @@ components:
           type: array
           items: { $ref: "#/components/schemas/QualityCheck" }
 
+    SegmentGroup:
+      type: object
+      required: [key, label, n, control_purchase_rate, treated_purchase_rate, observed_uplift, ci95_lower, ci95_upper]
+      properties:
+        key: { type: string, enum: [all, response, uplift] }
+        label: { type: string }
+        n: { type: integer, minimum: 0 }
+        control_purchase_rate: { type: [number, "null"], description: "Tỷ lệ mua của khách KHÔNG được tặng trong nhóm" }
+        treated_purchase_rate: { type: [number, "null"], description: "Tỷ lệ mua của khách được tặng trong nhóm" }
+        observed_uplift: { type: [number, "null"], description: "treated − control (uplift quan sát được)" }
+        ci95_lower: { type: [number, "null"] }
+        ci95_upper: { type: [number, "null"] }
+    SegmentFeature:
+      type: object
+      required: [name, mean, std_diff_vs_all]
+      properties:
+        name: { type: string }
+        description: { type: [string, "null"] }
+        mean:
+          type: object
+          additionalProperties: { type: [number, "null"] }
+          description: "Trung bình feature theo key nhóm (all, response, uplift)"
+        std_diff_vs_all:
+          type: object
+          additionalProperties: { type: [number, "null"] }
+          description: "(trung bình nhóm − trung bình tất cả) / độ lệch chuẩn của tất cả, theo key nhóm"
+    SegmentProfile:
+      type: object
+      required: [k_pct, uplift_variant, groups, features]
+      properties:
+        k_pct: { type: number }
+        uplift_variant: { type: string, enum: [s_learner, t_learner] }
+        groups: { type: array, items: { $ref: "#/components/schemas/SegmentGroup" } }
+        features:
+          type: array
+          items: { $ref: "#/components/schemas/SegmentFeature" }
+          description: "Sắp xếp theo |std_diff_vs_all.uplift| giảm dần"
+        definition: { type: [string, "null"] }
+    BudgetPolicyCurve:
+      type: object
+      required: [method, variant, n_offers, incremental, treated_purchases, var_incremental, var_treated_purchases, cov_incremental_purchases]
+      properties:
+        method: { type: string, enum: [random, response, uplift] }
+        variant: { type: [string, "null"], enum: [s_learner, t_learner, null] }
+        n_offers: { type: array, items: { type: number } }
+        incremental: { type: array, items: { type: number } }
+        treated_purchases: { type: array, items: { type: number } }
+        var_incremental: { type: array, items: { type: number } }
+        var_treated_purchases: { type: array, items: { type: number } }
+        cov_incremental_purchases: { type: array, items: { type: number } }
+        var_offers: { type: array, items: { type: number } }
+        cov_incremental_offers: { type: array, items: { type: number } }
+        cov_purchases_offers: { type: array, items: { type: number } }
+        d_var_offers: { type: array, items: { type: number } }
+        d_cov_incremental_offers: { type: array, items: { type: number } }
+        d_cov_purchases_offers: { type: array, items: { type: number } }
+        d_var_incremental: { type: array, items: { type: number } }
+        d_var_treated_purchases: { type: array, items: { type: number } }
+        d_cov: { type: array, items: { type: number } }
+    BudgetSplit:
+      type: object
+      required: [n, policies]
+      properties:
+        n: { type: integer, minimum: 0 }
+        policies: { type: array, items: { $ref: "#/components/schemas/BudgetPolicyCurve" } }
+    BudgetCurves:
+      type: object
+      required: [grid_pct, uplift_default_variant, splits]
+      properties:
+        variance_version: { type: integer, description: "2 includes covariance with number of offers" }
+        grid_pct: { type: array, items: { type: number } }
+        uplift_default_variant: { type: string, enum: [s_learner, t_learner] }
+        n_bootstrap: { type: integer }
+        definition: { type: [string, "null"] }
+        splits:
+          type: object
+          properties:
+            validation: { $ref: "#/components/schemas/BudgetSplit" }
+            test: { $ref: "#/components/schemas/BudgetSplit" }
+    SupplementaryRow:
+      type: object
+      required: [method, variant, target_k_pct, incremental, ci95_lower, ci95_upper]
+      properties:
+        method: { type: string, enum: [response, uplift] }
+        variant: { type: [string, "null"], enum: [s_learner, t_learner, null] }
+        target_k_pct: { type: number }
+        incremental: { type: [number, "null"] }
+        ci95_lower: { type: [number, "null"] }
+        ci95_upper: { type: [number, "null"] }
+        delta_vs_response:
+          oneOf: [{ $ref: "#/components/schemas/DeltaWithCI" }, { type: "null" }]
+    SupplementaryAnalysis:
+      type: object
+      required: [post_hoc, estimator, description, k_grid_pct, rows]
+      properties:
+        post_hoc: { type: boolean }
+        estimator: { type: string }
+        description: { type: string }
+        k_grid_pct: { type: array, items: { type: number } }
+        rows: { type: array, items: { $ref: "#/components/schemas/SupplementaryRow" } }
     EvaluationReport:
       type: object
       required:
@@ -516,6 +616,22 @@ components:
             (v1.1, tùy chọn nhưng BẮT BUỘC khi completed với mock=false theo TONG_HOP_DE_TAI.md)
             Bằng chứng chất lượng để trình bày: dữ liệu có hợp lệ không, mô hình có học được không.
           oneOf: [{ $ref: "#/components/schemas/Diagnostics" }, { type: "null" }]
+        segment_profile:
+          description: |
+            (v1.2, tùy chọn) Chân dung khách mà Response và Uplift chọn tại K chính, so với tất cả khách:
+            tỷ lệ mua thực tế ở nhóm control/treatment trong từng nhóm, và trung bình từng feature.
+            Backend chuyển nguyên văn; Frontend bỏ qua nếu không có.
+          oneOf: [{ $ref: "#/components/schemas/SegmentProfile" }, { type: "null" }]
+        budget_curves:
+          description: |
+            (v1.3, tùy chọn — phần mở rộng, sinh bởi scripts/budget_analysis.py sau khi đánh giá test)
+            Đường ngân sách cho trang Tối ưu ngân sách, trên cả validation và test.
+          oneOf: [{ $ref: "#/components/schemas/BudgetCurves" }, { type: "null" }]
+        supplementary_analysis:
+          description: |
+            (v1.3, tùy chọn) Phân tích bổ sung làm SAU khi xem test (ước lượng chênh lệch tỷ lệ mua);
+            không thay đổi conclusion.
+          oneOf: [{ $ref: "#/components/schemas/SupplementaryAnalysis" }, { type: "null" }]
         conclusion:
           type: object
           required: [level, supports_uplift_over_baselines, text, limitations]

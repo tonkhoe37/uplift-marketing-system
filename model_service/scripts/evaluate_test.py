@@ -61,7 +61,7 @@ def main(argv=None):
     for q in report["diagnostics"]["quality_checks"]:
         log(f"  {q['id']} {q['label']}: {q['passed']} ({q['value']})")
     log(f"\nKết luận: {report['conclusion']['level']} — {report['conclusion']['text']}")
-    log(f"Đã ghi {rep_path}, research/results.md, research/figures/")
+    log(f"Đã ghi {rep_path}, {cfg.research_dir.name}/results.md, {cfg.research_dir.name}/figures/")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,36 @@
+meta {
+  name: B11 - Get Allocation Detail
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/v1/allocations/{{allocation_id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.allocation_id: eq {{allocation_id}}
+  res.body.status: eq draft
+  res.body.selected_count: eq 3
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns full allocation details with customers in input order", function() {
+    const data = res.getBody();
+    const allocationId = bru.getVar("allocation_id");
+    if (allocationId) {
+      expect(data.allocation_id).to.equal(allocationId);
+    }
+    expect(data.status).to.equal("draft");
+    expect(data.selected_customers).to.be.an("array");
+    expect(data.all_customers).to.be.an("array");
+    expect(data.all_customers.length).to.equal(8);
+  });
+}

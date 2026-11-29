@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "DUPLICATE_CUSTOMER_ID",
+    "message": "Duplicate customer_id: A",
+    "details": {
+      "customer_id": "A"
+    }
+  }
+}

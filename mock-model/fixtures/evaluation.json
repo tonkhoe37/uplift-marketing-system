@@ -1,0 +1,848 @@
+{
+  "evaluation_status": "completed",
+  "mock": true,
+  "generated_at": "2026-11-20T00:00:00Z",
+  "model_version": "mock-2026.11.20",
+  "dataset": {
+    "name": "SYNTHETIC_DEMO_NOT_MT_LIFT",
+    "version": null,
+    "source_url": null
+  },
+  "treatment": {
+    "treatment_id": "T_MOCK",
+    "treatment_code": "MOCK_1",
+    "control_code": "MOCK_0",
+    "label": "MOCK coupon",
+    "verified": false
+  },
+  "outcome": "conversion",
+  "evaluation_split": "test",
+  "model_frozen_before_test": true,
+  "test_evaluated": true,
+  "n_evaluated": 100000,
+  "n_test": 100000,
+  "k_grid_pct": [
+    10,
+    20,
+    30,
+    50
+  ],
+  "k_primary_pct": 20,
+  "estimator": {
+    "name": "ipw",
+    "description": "MOCK: IPW với propensity hằng số."
+  },
+  "ci_method": {
+    "name": "paired_bootstrap",
+    "n_bootstrap": 1000,
+    "unit": "customer"
+  },
+  "propensity": {
+    "type": "constant",
+    "value": 0.5,
+    "verified": false,
+    "source": "MOCK",
+    "notes": "MOCK — không phải propensity đã xác minh."
+  },
+  "results": [
+    {
+      "method": "random",
+      "variant": null,
+      "target_k_pct": 10,
+      "k": 10000,
+      "k_pct": 10.0,
+      "selected_count": 10000,
+      "incremental_conversions_at_k": 150.0,
+      "ci95_lower": 84.0,
+      "ci95_upper": 216.0,
+      "delta_vs_random": null,
+      "delta_vs_response": null
+    },
+    {
+      "method": "random",
+      "variant": null,
+      "target_k_pct": 20,
+      "k": 20000,
+      "k_pct": 20.0,
+      "selected_count": 20000,
+      "incremental_conversions_at_k": 300.0,
+      "ci95_lower": 229.4,
+      "ci95_upper": 370.6,
+      "delta_vs_random": null,
+      "delta_vs_response": null
+    },
+    {
+      "method": "random",
+      "variant": null,
+      "target_k_pct": 30,
+      "k": 30000,
+      "k_pct": 30.0,
+      "selected_count": 30000,
+      "incremental_conversions_at_k": 450.0,
+      "ci95_lower": 375.9,
+      "ci95_upper": 524.1,
+      "delta_vs_random": null,
+      "delta_vs_response": null
+    },
+    {
+      "method": "random",
+      "variant": null,
+      "target_k_pct": 50,
+      "k": 50000,
+      "k_pct": 50.0,
+      "selected_count": 50000,
+      "incremental_conversions_at_k": 750.0,
+      "ci95_lower": 670.4,
+      "ci95_upper": 829.6,
+      "delta_vs_random": null,
+      "delta_vs_response": null
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "target_k_pct": 10,
+      "k": 10000,
+      "k_pct": 10.0,
+      "selected_count": 10000,
+      "incremental_conversions_at_k": 211.9,
+      "ci95_lower": 143.8,
+      "ci95_upper": 280.0,
+      "delta_vs_random": {
+        "value": 61.9,
+        "ci95_lower": 21.0,
+        "ci95_upper": 102.8
+      },
+      "delta_vs_response": null
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "target_k_pct": 20,
+      "k": 20000,
+      "k_pct": 20.0,
+      "selected_count": 20000,
+      "incremental_conversions_at_k": 381.9,
+      "ci95_lower": 309.3,
+      "ci95_upper": 454.5,
+      "delta_vs_random": {
+        "value": 81.9,
+        "ci95_lower": 38.3,
+        "ci95_upper": 125.5
+      },
+      "delta_vs_response": null
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "target_k_pct": 30,
+      "k": 30000,
+      "k_pct": 30.0,
+      "selected_count": 30000,
+      "incremental_conversions_at_k": 539.1,
+      "ci95_lower": 463.2,
+      "ci95_upper": 615.0,
+      "delta_vs_random": {
+        "value": 89.1,
+        "ci95_lower": 43.6,
+        "ci95_upper": 134.6
+      },
+      "delta_vs_response": null
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "target_k_pct": 50,
+      "k": 50000,
+      "k_pct": 50.0,
+      "selected_count": 50000,
+      "incremental_conversions_at_k": 832.2,
+      "ci95_lower": 751.2,
+      "ci95_upper": 913.2,
+      "delta_vs_random": {
+        "value": 82.2,
+        "ci95_lower": 33.6,
+        "ci95_upper": 130.8
+      },
+      "delta_vs_response": null
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "target_k_pct": 10,
+      "k": 10000,
+      "k_pct": 10.0,
+      "selected_count": 10000,
+      "incremental_conversions_at_k": 285.8,
+      "ci95_lower": 215.6,
+      "ci95_upper": 356.0,
+      "delta_vs_random": {
+        "value": 135.8,
+        "ci95_lower": 93.7,
+        "ci95_upper": 177.9
+      },
+      "delta_vs_response": {
+        "value": 73.9,
+        "ci95_lower": 35.3,
+        "ci95_upper": 112.5
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "target_k_pct": 20,
+      "k": 20000,
+      "k_pct": 20.0,
+      "selected_count": 20000,
+      "incremental_conversions_at_k": 470.8,
+      "ci95_lower": 396.3,
+      "ci95_upper": 545.3,
+      "delta_vs_random": {
+        "value": 170.8,
+        "ci95_lower": 126.1,
+        "ci95_upper": 215.5
+      },
+      "delta_vs_response": {
+        "value": 88.9,
+        "ci95_lower": 47.9,
+        "ci95_upper": 129.9
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "target_k_pct": 30,
+      "k": 30000,
+      "k_pct": 30.0,
+      "selected_count": 30000,
+      "incremental_conversions_at_k": 630.4,
+      "ci95_lower": 552.8,
+      "ci95_upper": 708.0,
+      "delta_vs_random": {
+        "value": 180.4,
+        "ci95_lower": 133.8,
+        "ci95_upper": 227.0
+      },
+      "delta_vs_response": {
+        "value": 91.3,
+        "ci95_lower": 48.6,
+        "ci95_upper": 134.0
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "target_k_pct": 50,
+      "k": 50000,
+      "k_pct": 50.0,
+      "selected_count": 50000,
+      "incremental_conversions_at_k": 910.6,
+      "ci95_lower": 828.4,
+      "ci95_upper": 992.8,
+      "delta_vs_random": {
+        "value": 160.6,
+        "ci95_lower": 111.3,
+        "ci95_upper": 209.9
+      },
+      "delta_vs_response": {
+        "value": 78.4,
+        "ci95_lower": 33.2,
+        "ci95_upper": 123.6
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "target_k_pct": 10,
+      "k": 10000,
+      "k_pct": 10.0,
+      "selected_count": 10000,
+      "incremental_conversions_at_k": 335.8,
+      "ci95_lower": 264.3,
+      "ci95_upper": 407.3,
+      "delta_vs_random": {
+        "value": 185.8,
+        "ci95_lower": 142.9,
+        "ci95_upper": 228.7
+      },
+      "delta_vs_response": {
+        "value": 123.9,
+        "ci95_lower": 84.6,
+        "ci95_upper": 163.2
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "target_k_pct": 20,
+      "k": 20000,
+      "k_pct": 20.0,
+      "selected_count": 20000,
+      "incremental_conversions_at_k": 526.9,
+      "ci95_lower": 451.2,
+      "ci95_upper": 602.6,
+      "delta_vs_random": {
+        "value": 226.9,
+        "ci95_lower": 181.5,
+        "ci95_upper": 272.3
+      },
+      "delta_vs_response": {
+        "value": 145.0,
+        "ci95_lower": 103.4,
+        "ci95_upper": 186.6
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "target_k_pct": 30,
+      "k": 30000,
+      "k_pct": 30.0,
+      "selected_count": 30000,
+      "incremental_conversions_at_k": 685.8,
+      "ci95_lower": 607.2,
+      "ci95_upper": 764.4,
+      "delta_vs_random": {
+        "value": 235.8,
+        "ci95_lower": 188.6,
+        "ci95_upper": 283.0
+      },
+      "delta_vs_response": {
+        "value": 146.7,
+        "ci95_lower": 103.5,
+        "ci95_upper": 189.9
+      }
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "target_k_pct": 50,
+      "k": 50000,
+      "k_pct": 50.0,
+      "selected_count": 50000,
+      "incremental_conversions_at_k": 955.9,
+      "ci95_lower": 873.1,
+      "ci95_upper": 1038.7,
+      "delta_vs_random": {
+        "value": 205.9,
+        "ci95_lower": 156.2,
+        "ci95_upper": 255.6
+      },
+      "delta_vs_response": {
+        "value": 123.7,
+        "ci95_lower": 78.2,
+        "ci95_upper": 169.2
+      }
+    }
+  ],
+  "auuc": [
+    {
+      "method": "random",
+      "variant": null,
+      "value": 750.0,
+      "definition": "Diện tích hình thang dưới đường cumulative ở trên, trục x chuẩn hóa [0,1]."
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "value": 809.52,
+      "definition": "Diện tích hình thang dưới đường cumulative ở trên, trục x chuẩn hóa [0,1]."
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "value": 868.96,
+      "definition": "Diện tích hình thang dưới đường cumulative ở trên, trục x chuẩn hóa [0,1]."
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "value": 904.53,
+      "definition": "Diện tích hình thang dưới đường cumulative ở trên, trục x chuẩn hóa [0,1]."
+    }
+  ],
+  "qini_curves": [
+    {
+      "method": "random",
+      "variant": null,
+      "x_pct": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "y": [
+        0.0,
+        150.0,
+        300.0,
+        450.0,
+        600.0,
+        750.0,
+        900.0,
+        1050.0,
+        1200.0,
+        1350.0,
+        1500.0
+      ],
+      "y_unit": "incremental_conversions",
+      "definition": "Cumulative incremental conversions (IPW), KHÔNG trừ baseline; x = % tập đánh giá được chọn theo thứ tự score giảm dần."
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "x_pct": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "y": [
+        0.0,
+        211.9,
+        381.9,
+        539.1,
+        688.4,
+        832.2,
+        971.7,
+        1107.7,
+        1240.8,
+        1371.5,
+        1500.0
+      ],
+      "y_unit": "incremental_conversions",
+      "definition": "Cumulative incremental conversions (IPW), KHÔNG trừ baseline; x = % tập đánh giá được chọn theo thứ tự score giảm dần."
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "x_pct": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "y": [
+        0.0,
+        285.8,
+        470.8,
+        630.4,
+        775.5,
+        910.6,
+        1038.4,
+        1160.3,
+        1277.4,
+        1390.4,
+        1500.0
+      ],
+      "y_unit": "incremental_conversions",
+      "definition": "Cumulative incremental conversions (IPW), KHÔNG trừ baseline; x = % tập đánh giá được chọn theo thứ tự score giảm dần."
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "x_pct": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "y": [
+        0.0,
+        335.8,
+        526.9,
+        685.8,
+        826.9,
+        955.9,
+        1076.2,
+        1189.6,
+        1297.5,
+        1400.7,
+        1500.0
+      ],
+      "y_unit": "incremental_conversions",
+      "definition": "Cumulative incremental conversions (IPW), KHÔNG trừ baseline; x = % tập đánh giá được chọn theo thứ tự score giảm dần."
+    }
+  ],
+  "conclusion": {
+    "level": "evidence",
+    "supports_uplift_over_baselines": true,
+    "text": "MOCK — KHÔNG PHẢI KẾT QUẢ THẬT. Văn bản minh họa để dựng UI.",
+    "limitations": [
+      "MOCK: dữ liệu tổng hợp, không dùng cho báo cáo."
+    ]
+  },
+  "diagnostics": {
+    "randomization_check": {
+      "n_treated": 50000,
+      "n_control": 50000,
+      "treatment_rate": 0.5,
+      "max_abs_smd": 0.012,
+      "n_features_smd_gt_0_1": 0,
+      "passed": true
+    },
+    "ate": {
+      "value": 0.015,
+      "ci95_lower": 0.011,
+      "ci95_upper": 0.019
+    },
+    "response_model_auc": 0.71,
+    "uplift_calibration": [
+      {
+        "method": "uplift",
+        "variant": "s_learner",
+        "n_bins": 10,
+        "bins": [
+          {
+            "bin": 1,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.03,
+            "observed_uplift": 0.02295,
+            "ci95_lower": 0.01695,
+            "ci95_upper": 0.02895
+          },
+          {
+            "bin": 2,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.0245,
+            "observed_uplift": 0.01978,
+            "ci95_lower": 0.01378,
+            "ci95_upper": 0.02578
+          },
+          {
+            "bin": 3,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.019,
+            "observed_uplift": 0.01468,
+            "ci95_lower": 0.00868,
+            "ci95_upper": 0.02068
+          },
+          {
+            "bin": 4,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.0135,
+            "observed_uplift": 0.01122,
+            "ci95_lower": 0.00522,
+            "ci95_upper": 0.01722
+          },
+          {
+            "bin": 5,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.008,
+            "observed_uplift": 0.0069,
+            "ci95_lower": 0.0009,
+            "ci95_upper": 0.0129
+          },
+          {
+            "bin": 6,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.0025,
+            "observed_uplift": 0.00026,
+            "ci95_lower": -0.00574,
+            "ci95_upper": 0.00626
+          },
+          {
+            "bin": 7,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": -0.003,
+            "observed_uplift": -0.00435,
+            "ci95_lower": -0.01035,
+            "ci95_upper": 0.00165
+          },
+          {
+            "bin": 8,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": -0.0085,
+            "observed_uplift": -0.00545,
+            "ci95_lower": -0.01145,
+            "ci95_upper": 0.00055
+          },
+          {
+            "bin": 9,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": -0.014,
+            "observed_uplift": -0.01216,
+            "ci95_lower": -0.01816,
+            "ci95_upper": -0.00616
+          },
+          {
+            "bin": 10,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": -0.0195,
+            "observed_uplift": -0.01666,
+            "ci95_lower": -0.02266,
+            "ci95_upper": -0.01066
+          }
+        ]
+      },
+      {
+        "method": "uplift",
+        "variant": "t_learner",
+        "n_bins": 10,
+        "bins": [
+          {
+            "bin": 1,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.03,
+            "observed_uplift": 0.02598,
+            "ci95_lower": 0.01998,
+            "ci95_upper": 0.03198
+          },
+          {
+            "bin": 2,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.02368,
+            "observed_uplift": 0.01883,
+            "ci95_lower": 0.01283,
+            "ci95_upper": 0.02483
+          },
+          {
+            "bin": 3,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.01735,
+            "observed_uplift": 0.01523,
+            "ci95_lower": 0.00923,
+            "ci95_upper": 0.02123
+          },
+          {
+            "bin": 4,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.01103,
+            "observed_uplift": 0.00873,
+            "ci95_lower": 0.00273,
+            "ci95_upper": 0.01473
+          },
+          {
+            "bin": 5,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": 0.0047,
+            "observed_uplift": 0.00432,
+            "ci95_lower": -0.00168,
+            "ci95_upper": 0.01032
+          },
+          {
+            "bin": 6,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": -0.00162,
+            "observed_uplift": -0.00269,
+            "ci95_lower": -0.00869,
+            "ci95_upper": 0.00331
+          },
+          {
+            "bin": 7,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": -0.00795,
+            "observed_uplift": -0.00582,
+            "ci95_lower": -0.01182,
+            "ci95_upper": 0.00018
+          },
+          {
+            "bin": 8,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": -0.01427,
+            "observed_uplift": -0.00994,
+            "ci95_lower": -0.01594,
+            "ci95_upper": -0.00394
+          },
+          {
+            "bin": 9,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": -0.0206,
+            "observed_uplift": -0.01639,
+            "ci95_lower": -0.02239,
+            "ci95_upper": -0.01039
+          },
+          {
+            "bin": 10,
+            "n_treated": 5000,
+            "n_control": 5000,
+            "predicted_uplift_mean": -0.02692,
+            "observed_uplift": -0.02057,
+            "ci95_lower": -0.02657,
+            "ci95_upper": -0.01457
+          }
+        ]
+      }
+    ],
+    "quality_checks": [
+      {
+        "id": "Q1",
+        "label": "Ngẫu nhiên hóa hợp lệ (cân bằng T/C)",
+        "passed": true,
+        "value": 0.012,
+        "threshold": "max |SMD| < 0.1",
+        "notes": "MOCK"
+      },
+      {
+        "id": "Q2",
+        "label": "Ưu đãi có tác động trung bình (ATE)",
+        "passed": true,
+        "value": 0.015,
+        "threshold": "CI95 của ATE > 0",
+        "notes": "MOCK"
+      },
+      {
+        "id": "Q3",
+        "label": "Response model học được tín hiệu",
+        "passed": true,
+        "value": 0.71,
+        "threshold": "AUC >= 0.60",
+        "notes": "MOCK"
+      },
+      {
+        "id": "Q4",
+        "label": "Uplift xếp hạng đúng hướng (calibration theo decile)",
+        "passed": true,
+        "value": "spearman=0.95",
+        "threshold": "observed(bin1) > observed(bin10) và Spearman > 0",
+        "notes": "MOCK"
+      },
+      {
+        "id": "Q5",
+        "label": "AUUC Uplift > AUUC Random",
+        "passed": true,
+        "value": 904.53,
+        "threshold": "> 750.0",
+        "notes": "MOCK"
+      },
+      {
+        "id": "Q6",
+        "label": "Giả thuyết chính: Δ Incremental@20% (Uplift − Response) > 0, CI95 loại trừ 0",
+        "passed": true,
+        "value": null,
+        "threshold": "ci95_lower > 0",
+        "notes": "MOCK — xem results"
+      },
+      {
+        "id": "Q7",
+        "label": "Ổn định qua 5 lần chia/seed",
+        "passed": true,
+        "value": "5/5",
+        "threshold": ">= 4/5 lần Δ > 0",
+        "notes": "MOCK"
+      }
+    ]
+  },
+  "error_message": null,
+  "stability": [
+    {
+      "method": "random",
+      "variant": null,
+      "k_pct": 20.0,
+      "n_runs": 5,
+      "positive_delta_vs_random_runs": null,
+      "positive_delta_vs_response_runs": null,
+      "notes": "MOCK"
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "k_pct": 20.0,
+      "n_runs": 5,
+      "positive_delta_vs_random_runs": 5,
+      "positive_delta_vs_response_runs": null,
+      "notes": "MOCK"
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "k_pct": 20.0,
+      "n_runs": 5,
+      "positive_delta_vs_random_runs": 5,
+      "positive_delta_vs_response_runs": 4,
+      "notes": "MOCK"
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "k_pct": 20.0,
+      "n_runs": 5,
+      "positive_delta_vs_random_runs": 5,
+      "positive_delta_vs_response_runs": 4,
+      "notes": "MOCK"
+    }
+  ],
+  "runtime": [
+    {
+      "method": "random",
+      "variant": null,
+      "train_seconds": null,
+      "score_ms_per_1k_rows": 3.0,
+      "peak_ram_mb": null,
+      "environment": "MOCK",
+      "notes": "MOCK"
+    },
+    {
+      "method": "response",
+      "variant": null,
+      "train_seconds": 12.5,
+      "score_ms_per_1k_rows": 3.0,
+      "peak_ram_mb": null,
+      "environment": "MOCK",
+      "notes": "MOCK"
+    },
+    {
+      "method": "uplift",
+      "variant": "s_learner",
+      "train_seconds": 12.5,
+      "score_ms_per_1k_rows": 3.0,
+      "peak_ram_mb": null,
+      "environment": "MOCK",
+      "notes": "MOCK"
+    },
+    {
+      "method": "uplift",
+      "variant": "t_learner",
+      "train_seconds": 12.5,
+      "score_ms_per_1k_rows": 3.0,
+      "peak_ram_mb": null,
+      "environment": "MOCK",
+      "notes": "MOCK"
+    }
+  ]
+}

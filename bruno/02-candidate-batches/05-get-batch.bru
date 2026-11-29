@@ -1,0 +1,36 @@
+meta {
+  name: B05 - Get Candidate Batch Detail
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/candidate-batches/{{batch_id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.batch_id: eq {{batch_id}}
+  res.body.total_customers: eq 8
+  res.body.eligible_customers: eq 7
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns batch metadata matching captured batch_id without raw features", function() {
+    const data = res.getBody();
+    const batchId = bru.getVar("batch_id");
+    if (batchId) {
+      expect(data.batch_id).to.equal(batchId);
+    }
+    expect(data.total_customers).to.equal(8);
+    expect(data.eligible_customers).to.equal(7);
+    expect(data.feature_schema_version).to.be.a("string");
+    expect(data).to.not.have.property("customers");
+  });
+}

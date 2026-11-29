@@ -62,6 +62,7 @@ class Registry:
             "model_version": "not-loaded",
             "feature_schema_version": cfg["service"]["feature_schema_version"],
             "features": cfg["columns"]["features"],
+            "feature_descriptions": cfg["columns"].get("feature_descriptions") or {},
             "dataset": {"name": cfg["dataset"]["name"], "version": cfg["dataset"].get("version"),
                         "source_url": cfg["dataset"].get("source_url"), "mock": bool(cfg["dataset"].get("mock"))},
             "treatment": {k: t[k] for k in ("treatment_id", "treatment_code", "control_code", "label", "verified")},
@@ -81,6 +82,7 @@ class Registry:
 
     def info(self) -> dict:
         m = self.meta
+        descs = m.get("feature_descriptions") or {}
         return {
             "service": settings.SERVICE_NAME,
             "mock": bool(m["dataset"]["mock"]),
@@ -101,7 +103,7 @@ class Registry:
                  "score_range": [-1, 1]},
             ],
             "features": [{"name": f, "type": "number", "required": True,
-                          "description": "Feature ẩn danh của dataset"} for f in self.features],
+                          "description": descs.get(f, f)} for f in self.features],
             "max_batch_size": self.max_batch,
         }
 

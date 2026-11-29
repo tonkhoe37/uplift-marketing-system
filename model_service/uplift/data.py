@@ -10,7 +10,6 @@ Quy ước trong toàn bộ pipeline, mỗi tập là DataFrame gồm:
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -24,8 +23,8 @@ def load_raw(cfg: Config, columns: list[str] | None = None) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(
             f"Không tìm thấy dữ liệu: {path}\n"
-            "  - Dữ liệu thật: chạy  python scripts/download_criteo.py\n"
-            "  - Dữ liệu giả : chạy  python scripts/make_synthetic.py  và dùng --config config.synthetic.yaml")
+            "  - Dữ liệu thật: chạy  python scripts/download_x5.py\n"
+            "  - Dữ liệu giả : chạy  python scripts/run_all.py --config config.synthetic.yaml --synthetic")
     cols = columns or _needed_columns(cfg)
     if path.suffix == ".parquet":
         df = pd.read_parquet(path, columns=cols)

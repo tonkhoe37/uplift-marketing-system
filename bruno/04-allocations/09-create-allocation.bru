@@ -1,0 +1,70 @@
+meta {
+  name: B09 - Create Allocation
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/v1/allocations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "campaign_id": "{{campaign_id}}",
+    "batch_id": "{{batch_id}}",
+    "method": "uplift",
+    "variant": "default",
+    "seed": 42,
+    "budget": {
+      "k": 3,
+      "k_pct": null
+    }
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    const data = res.getBody();
+    if (data && data.allocation_id) {
+      bru.setVar("allocation_id", data.allocation_id);
+      try { bru.setEnvVar("allocation_id", data.allocation_id); } catch(e) {}
+    }
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.allocation_id: isDefined
+  res.body.status: eq draft
+  res.body.method: eq uplift
+  res.body.k_effective: eq 3
+  res.body.selected_count: eq 3
+}
+
+tests {
+  test("status code is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("allocation is created in draft status with Top-K selection and stats", function() {
+    const data = res.getBody();
+    expect(data.allocation_id).to.be.a("string");
+    expect(data.allocation_id.startsWith("alc_")).to.be.true;
+    expect(data.status).to.equal("draft");
+    expect(data.method).to.equal("uplift");
+    expect(data.k_effective).to.equal(3);
+    expect(data.selected_count).to.equal(3);
+    expect(data.selected_customers).to.be.an("array");
+    expect(data.selected_customers.length).to.equal(3);
+    expect(data.all_customers).to.be.an("array");
+    expect(data.all_customers.length).to.equal(8);
+    expect(data.stats).to.have.property("average_selected_score");
+    expect(data.stats).to.have.property("positive_score_count");
+  });
+}

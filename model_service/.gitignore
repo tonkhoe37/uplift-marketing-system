@@ -1,9 +1,12 @@
+# Dữ liệu (lớn, tải lại được bằng scripts/download_x5.py)
 data/raw/*
 !data/raw/.gitkeep
-data/processed/
-data/synthetic/
-artifacts/*
-!artifacts/.gitkeep
+data/processed*/
+data/synthetic*/
+# Kết quả chạy thử trên dữ liệu giả
+artifacts_synthetic/
+research_synthetic/
+# artifacts/ (mô hình ~2 MB, evaluation_report.json, demo_candidates.csv) CẦN commit để app chạy được
 __pycache__/
 *.pyc
 .venv/

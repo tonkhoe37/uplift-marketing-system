@@ -1,21 +1,41 @@
-# Cấu hình cho DỮ LIỆU GIẢ có cấu trúc giống Criteo — chỉ để chạy thử toàn bộ luồng.
-# Sinh dữ liệu:  python scripts/make_synthetic.py
-# Mọi kết quả từ cấu hình này có mock = true, KHÔNG dùng cho báo cáo.
+# Dữ liệu GIẢ có cấu trúc X5, chỉ để chạy thử code:  python scripts/run_all.py --config config.synthetic.yaml --synthetic
 
 dataset:
-  name: SYNTHETIC_DEMO_NOT_CRITEO
-  short: synth
-  version: null
-  source_url: null
-  path: data/synthetic/criteo_like.parquet
+  name: X5-SYNTHETIC-MOCK
+  short: x5mock
+  version: "2019"
+  source_url: https://ods.ai/competitions/x5-retailhero-uplift-modeling/data
+  path: data/synthetic/x5.parquet
   mock: true
 
 columns:
-  features: [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
-  treatment: treatment
-  outcome: conversion
-  secondary_outcome: visit
-  never_features: [treatment, exposure, visit, conversion]
+  features: [age, gender_f, gender_m, days_since_issue, has_redeemed, days_issue_to_redeem,
+             n_transactions, n_transactions_30d, total_spend, spend_30d, avg_check,
+             recency_days, tenure_days, n_stores, avg_items_per_txn,
+             regular_points_received, express_points_received, regular_points_spent, express_points_spent]
+  feature_descriptions:
+    age: "Tuổi khách (tuổi lỗi nhập < 14 hoặc > 100 để trống)"
+    gender_f: "Giới tính nữ (1/0)"
+    gender_m: "Giới tính nam (1/0); cả hai bằng 0 là không rõ"
+    days_since_issue: "Số ngày từ lúc làm thẻ thành viên tới ngày tham chiếu"
+    has_redeemed: "Đã từng đổi điểm thưởng trước chiến dịch (1/0)"
+    days_issue_to_redeem: "Số ngày từ lúc làm thẻ tới lần đổi điểm đầu tiên (trống nếu chưa đổi)"
+    n_transactions: "Số lần mua (giao dịch) trong lịch sử trước chiến dịch"
+    n_transactions_30d: "Số lần mua trong 30 ngày cuối"
+    total_spend: "Tổng tiền đã chi (rúp)"
+    spend_30d: "Tiền đã chi trong 30 ngày cuối (rúp)"
+    avg_check: "Giá trị trung bình mỗi lần mua (rúp)"
+    recency_days: "Số ngày từ lần mua gần nhất tới ngày tham chiếu"
+    tenure_days: "Số ngày từ lần mua đầu tiên (trong dữ liệu) tới ngày tham chiếu"
+    n_stores: "Số cửa hàng khác nhau đã mua"
+    avg_items_per_txn: "Số dòng sản phẩm trung bình mỗi lần mua"
+    regular_points_received: "Tổng điểm thưởng thường đã nhận"
+    express_points_received: "Tổng điểm thưởng khuyến mãi đã nhận"
+    regular_points_spent: "Tổng điểm thưởng thường đã tiêu"
+    express_points_spent: "Tổng điểm thưởng khuyến mãi đã tiêu"
+  treatment: treatment_flg             # 1 = được liên lạc gửi ưu đãi, 0 = không (gán ngẫu nhiên)
+  outcome: target                      # 1 = có mua trong thời gian chiến dịch
+  never_features: [client_id, treatment_flg, target]
 
 treatment:
   treatment_value: 1
@@ -23,27 +43,27 @@ treatment:
   treatment_id: T1
   treatment_code: "1"
   control_code: "0"
-  label: "MOCK — treatment=1 so với control=0 (dữ liệu giả)"
-  verified: false
-  source: "Dữ liệu giả lập do scripts/make_synthetic.py sinh ra"
+  label: "Được liên lạc gửi ưu đãi (treatment_flg=1) so với không (treatment_flg=0)"
+  verified: true
+  source: "Mô tả dữ liệu RetailHero (ods.ai) và scikit-uplift: treatment_flg = có thực hiện liên lạc, target = khách có mua"
 
 split:
   seed: 2026
   test_frac: 0.20
   val_frac: 0.20
-  max_train_rows: 2000000
+  max_train_rows: 2000000              # X5 chỉ ~200 nghìn khách -> không lấy mẫu
 
 models:
   lr_C: [0.1, 1.0]
-  hgb_learning_rate: [0.1]
-  hgb_max_leaf_nodes: [31]
-  hgb_max_iter: 150
+  hgb_learning_rate: [0.05, 0.1]
+  hgb_max_leaf_nodes: [31, 63]
+  hgb_max_iter: 300
   random_state: 2026
 
 evaluation:
   k_grid_pct: [10, 20, 30, 50]
   k_primary_pct: 20
-  n_bootstrap: 300
+  n_bootstrap: 1000
   bootstrap_seed: 2026
   qini_step_pct: 5
   n_calibration_bins: 10
@@ -51,12 +71,19 @@ evaluation:
   stability_runs: 5
   stability_seeds: [2026, 2027, 2028, 2029, 2030]
 
+report:
+  limitations:
+    - "Không có dữ liệu chi phí ưu đãi nên không tính ROI hay lợi nhuận ròng."
+    - "Kết quả là đánh giá offline trên một chiến dịch của một chuỗi bán lẻ; chỉ có giá trị trong bối cảnh dataset."
+    - "Treatment là việc được chỉ định liên lạc, nên hiệu ứng đo được là ITT (không biết khách có đọc tin hay không)."
+    - "Feature được nhóm tự tính từ lịch sử mua; cách tính khác có thể cho kết quả khác."
+
 service:
-  feature_schema_version: synth-v1
+  feature_schema_version: x5-v1
   max_batch_size: 1000
 
 paths:
-  processed_dir: data/processed
-  artifacts_dir: artifacts
-  research_dir: research
-  protocol: research/protocol.md
+  processed_dir: data/processed_synthetic    # tách riêng, không đụng kết quả thật
+  artifacts_dir: artifacts_synthetic
+  research_dir: research_synthetic
+  protocol: research_synthetic/protocol.md

@@ -1,0 +1,40 @@
+meta {
+  name: B12 - Approve Allocation
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/v1/allocations/{{allocation_id}}/approve
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    const data = res.getBody();
+    if (data && data.approved_at) {
+      bru.setVar("initial_approved_at", data.approved_at);
+      try { bru.setEnvVar("initial_approved_at", data.approved_at); } catch(e) {}
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.allocation_id: eq {{allocation_id}}
+  res.body.status: eq approved
+  res.body.approved_at: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("allocation transitions to approved and approved_at is recorded", function() {
+    const data = res.getBody();
+    expect(data.status).to.equal("approved");
+    expect(data.approved_at).to.be.a("string");
+  });
+}

@@ -1,0 +1,31 @@
+meta {
+  name: M01 - Model Health
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{modelBaseUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq ok
+  res.body.ready: eq true
+  res.body.model_version: isDefined
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("model service health reports ok and ready", function() {
+    const data = res.getBody();
+    expect(data.status).to.equal("ok");
+    expect(data.ready).to.equal(true);
+    expect(data.model_version).to.be.a("string");
+  });
+}

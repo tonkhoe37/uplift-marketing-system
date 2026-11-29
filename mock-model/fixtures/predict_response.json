@@ -1,0 +1,51 @@
+{
+  "method": "uplift",
+  "variant": "t_learner",
+  "model_version": "mock-2026.11.20",
+  "feature_schema_version": "MOCK-fs-1",
+  "score_type": "uplift_probability_delta",
+  "scores": [
+    {
+      "customer_id": "C001",
+      "score": -0.14602348906178,
+      "p_treated": 0.14229147808982232,
+      "p_control": 0.2883149671516023
+    },
+    {
+      "customer_id": "C002",
+      "score": 0.15768804725929886,
+      "p_treated": 0.28847520302484847,
+      "p_control": 0.1307871557655496
+    },
+    {
+      "customer_id": "C004",
+      "score": 0.012561548044513815,
+      "p_treated": 0.19202559546730488,
+      "p_control": 0.17946404742279107
+    },
+    {
+      "customer_id": "C005",
+      "score": -0.050270235175636835,
+      "p_treated": 0.4652535664991288,
+      "p_control": 0.5155238016747656
+    },
+    {
+      "customer_id": "C006",
+      "score": -0.07417976539702797,
+      "p_treated": 0.2694810065644381,
+      "p_control": 0.34366077196146605
+    },
+    {
+      "customer_id": "C007",
+      "score": 0.04972206206097962,
+      "p_treated": 0.17954845632928434,
+      "p_control": 0.12982639426830472
+    },
+    {
+      "customer_id": "C008",
+      "score": -0.07448583746274884,
+      "p_treated": 0.16290021744289582,
+      "p_control": 0.23738605490564466
+    }
+  ]
+}

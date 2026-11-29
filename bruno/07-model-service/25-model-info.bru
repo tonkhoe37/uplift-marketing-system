@@ -1,0 +1,55 @@
+meta {
+  name: M02 - Model Metadata & Schema
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{modelBaseUrl}}/v1/info
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    const data = res.getBody();
+    if (data.feature_schema_version) {
+      bru.setVar("model_feature_schema_version", data.feature_schema_version);
+      try { bru.setEnvVar("model_feature_schema_version", data.feature_schema_version); } catch(e) {}
+    }
+    if (data.model_version) {
+      bru.setVar("model_service_version", data.model_version);
+      try { bru.setEnvVar("model_service_version", data.model_version); } catch(e) {}
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.ready: eq true
+  res.body.model_version: isDefined
+  res.body.feature_schema_version: isDefined
+  res.body.treatment.treatment_id: isDefined
+  res.body.methods: isDefined
+  res.body.features: isDefined
+  res.body.max_batch_size: eq 1000
+}
+
+tests {
+  test("status code is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("returns model metadata, feature schema, and methods", function() {
+    const data = res.getBody();
+    expect(data.ready).to.equal(true);
+    expect(data.model_version).to.be.a("string");
+    expect(data.feature_schema_version).to.be.a("string");
+    expect(data.treatment).to.be.an("object");
+    expect(data.treatment.treatment_id).to.be.a("string");
+    expect(data.methods).to.be.an("array");
+    expect(data.features).to.be.an("array");
+    expect(data.features.length).to.equal(19);
+    expect(data.max_batch_size).to.equal(1000);
+  });
+}

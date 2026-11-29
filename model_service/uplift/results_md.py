@@ -133,15 +133,36 @@ def write_results_md(report: dict, extra: dict, out: Path, fig_dir: Path) -> Non
 
     if "secondary" in extra:
         sec = extra["secondary"]
-        L += ["## 6. Phân tích phụ: outcome thứ hai (visit)", "",
-              "Dùng cùng điểm số của các mô hình (huấn luyện cho conversion), đo trên outcome visit. "
+        y2 = extra.get("secondary_outcome", "visit")
+        L += [f"## 6. Phân tích phụ: outcome thứ hai ({y2})", "",
+              f"Dùng cùng điểm số của các mô hình (huấn luyện cho outcome chính), đo trên outcome {y2}. "
               "Chỉ để tham khảo, không thuộc kết luận chính.", "",
-              f"- ATE (visit) = {sec['ate']['value']:.5f} (CI95 [{sec['ate']['ci95_lower']:.5f}; "
+              f"- ATE ({y2}) = {sec['ate']['value']:.5f} (CI95 [{sec['ate']['ci95_lower']:.5f}; "
               f"{sec['ate']['ci95_upper']:.5f}])", "",
               "| K | Random | Response | Uplift S | Uplift T |", "|---|---|---|---|---|"]
         for p, v in sec["incremental"].items():
             L.append(f"| {p}% | {v['random']:.1f} | {v['response']:.1f} | {v['s_learner']:.1f} | {v['t_learner']:.1f} |")
         L.append("")
+
+    sp = report.get("segment_profile")
+    if sp:
+        L += [f"## 6b. Chân dung khách được chọn (K = {sp['k_pct']}%)", "",
+              "| Nhóm | Số khách | Không tặng vẫn mua | Được tặng thì mua | Tăng thêm (điểm %) | CI 95% |",
+              "|---|---|---|---|---|---|"]
+        def pct(v):
+            return "—" if v is None else f"{100 * v:.1f}%"
+
+        for g in sp["groups"]:
+            L.append(f"| {g['label']} | {g['n']:,} | {pct(g['control_purchase_rate'])} | {pct(g['treated_purchase_rate'])} | "
+                     f"{100 * g['observed_uplift']:+.1f} | [{100 * g['ci95_lower']:+.1f}; {100 * g['ci95_upper']:+.1f}] |")
+        L += ["", "Feature khác biệt nhất ở nhóm Uplift chọn (trung bình; lệch chuẩn hóa so với tất cả khách):", "",
+              "| Feature | TB tất cả | TB Response chọn | TB Uplift chọn | Lệch Response | Lệch Uplift |",
+              "|---|---|---|---|---|---|"]
+        for f in sp["features"][:8]:
+            m, d = f["mean"], f["std_diff_vs_all"]
+            L.append(f"| {f.get('description') or f['name']} | {m['all']:.2f} | {m['response']:.2f} | {m['uplift']:.2f} | "
+                     f"{d['response']:+.2f} | {d['uplift']:+.2f} |")
+        L += ["", "Đây là mô tả nhóm được chọn, không phải hiệu ứng nhân quả của từng feature.", ""]
 
     c = report["conclusion"]
     L += ["## 7. Kết luận", "", f"**Mức kết luận: `{c['level']}`**", "", c["text"], "", "**Giới hạn:**", ""]
